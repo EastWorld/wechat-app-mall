@@ -95,6 +95,7 @@
 | 静筑 Apistatic | [GitHub](https://github.com/gooking/apistatic) | [码云](https://gitee.com/javazj/apistatic) | [GitCode](https://gitcode.com/gooking2/apistatic) |
 | 盲盒交友 | [GitHub](https://github.com/gooking/blindBoxDating) | [码云](https://gitee.com/javazj/blindBoxDating) | [GitCode](https://gitcode.com/gooking2/blindBoxDating) |
 | 光影集市 | [GitHub](https://github.com/gooking/photo-trading) | [码云](https://gitee.com/javazj/photo-trading) | [GitCode](https://gitcode.com/gooking2/photo-trading) |
+| 甜圈烘焙 · 蛋糕定制小程序（uni-app + Vue3，支持微信小程序与 H5，后端由 api工厂驱动，无需自建服务器） | [GitHub](https://github.com/gooking/uniapp-bakery-mall) | [码云](https://gitee.com/javazj/uniapp-bakery-mall) | [GitCode](https://gitcode.com/gooking2/uniapp-bakery-mall) |
 
 ---
 

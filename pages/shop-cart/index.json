@@ -1,3 +1,5 @@
 {
-   "navigationBarTitleText": "购物车"
+  "navigationBarTitleText": "购物车",
+  "navigationBarBackgroundColor": "#ff5a4a",
+  "navigationBarTextStyle": "white"
 }

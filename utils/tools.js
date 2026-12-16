@@ -7,18 +7,9 @@ async function showTabBarBadge(noTabBarPage){
     return 0
   }
   let number = 0
-  // 自营商品
-  let res = await WXAPI.shippingCarInfo(token)
+  const res = await WXAPI.shippingCarInfo(token)
   if (res.code == 0) {
     number += res.data.number
-  }
-  // vop 购物车
-  const shopping_cart_vop_open = wx.getStorageSync('shopping_cart_vop_open')
-  if (shopping_cart_vop_open == '1') {
-    res = await WXAPI.jdvopCartInfoV2(token)
-    if (res.code == 0) {
-      number += res.data.number
-    }
   }
   if (!noTabBarPage) {
     if (number == 0) {

@@ -149,29 +149,29 @@ Page({
       }
     } else {
       //购物车下单
-      if (this.data.shopCarType == 0) {//自营购物车
-        var res = await WXAPI.shippingCarInfo(token)
-        shopList = res.data.shopList
-      } else if (this.data.shopCarType == 1) {//云货架购物车
-        var res = await WXAPI.jdvopCartInfoV2(token)
-        shopList = [{
-          id: 0,
-          name: '其他',
-          hasNoCoupons: true,
-          serviceDistance: 99999999
-        }]
-      }
+      // 供应商商品与自营商品共用同一个购物车，购物车页保证一次只会选中其中一类
+      const res = await WXAPI.shippingCarInfo(token)
+      shopList = res.data.shopList
       if (res.code == 0) {
         goodsList = res.data.items.filter(ele => {
           return ele.selected
         })
         const shopIds = []
         goodsList.forEach(ele => {
-          if (this.data.shopCarType == 1) {
-            ele.shopId = 0
-          }
           shopIds.push(ele.shopId)
         })
+        if (this.data.isVop) {
+          // 购物车商品没带供应商商品编号（yyId）时，用商品详情补齐
+          await Promise.all(goodsList.filter(ele => !ele.yyId).map(async ele => {
+            const detail = await WXAPI.goodsDetailV2({
+              id: ele.goodsId,
+              token
+            })
+            if (detail.code == 0 && detail.data && detail.data.basicInfo) {
+              ele.yyId = detail.data.basicInfo.yyId
+            }
+          }))
+        }
         shopList = shopList.filter(ele => {
           return shopIds.includes(ele.id)
         })
@@ -234,8 +234,14 @@ Page({
     if (e.pingtuanOpenId) {
       _data.pingtuanOpenId = e.pingtuanOpenId
     }
+    if (e.vop == 1) {
+      _data.isVop = true // 购物车中选中的是供应商商品
+    }
     if (e.shopCarType) {
       _data.shopCarType = e.shopCarType
+    }
+    if (e.shopCarType == 1) {
+      _data.isVop = true // 供应商商品立即购买
     }
     this.setData(_data)
     this.getUserApiInfo()
@@ -313,7 +319,7 @@ Page({
       goodsJsonStr: this.data.goodsJsonStr,
       remark: this.data.remark,
       peisongType: this.data.peisongType,
-      goodsType: this.data.shopCarType,
+      goodsType: this.data.isVop ? 1 : this.data.shopCarType,
       cardId: this.data.cardId,
     }
     const needsShippingAddress = this.data.deliveryMode == 'express' ||
@@ -357,7 +363,7 @@ Page({
     if (postData.peisongType == 'kd' && this.data.curAddressData && this.data.curAddressData.streetId) {
       postData.streetId = this.data.curAddressData.streetId;
     }
-    if (this.data.shopCarType == 1 && needsShippingAddress && this.data.curAddressData) {
+    if ((this.data.shopCarType == 1 || this.data.isVop) && needsShippingAddress && this.data.curAddressData) {
       // vop 快递商品需要地址来计算运费
       postData.address = this.data.curAddressData.address;
       postData.linkMan = this.data.curAddressData.linkMan;
@@ -715,11 +721,7 @@ Page({
       this.data.goodsList.forEach(ele => {
         keyArrays.push(ele.key)
       })
-      if (this.data.shopCarType == 0) { //自营购物车
-        WXAPI.shippingCarInfoRemoveItem(loginToken, keyArrays.join())
-      } else if (this.data.shopCarType == 1) {//云货架购物车
-        WXAPI.jdvopCartRemoveV2(loginToken, keyArrays.join())
-      }
+      WXAPI.shippingCarInfoRemoveItem(loginToken, keyArrays.join())
     }
     this.processAfterCreateOrder(totalRes)
   },
@@ -850,7 +852,7 @@ Page({
     if (this.data.hasDeliveryConflict) {
       const goodsJsonStr = goodsList.map(item => ({
         propertyChildIds: item.propertyChildIds || '',
-        goodsId: item.goodsId,
+        goodsId: this.data.isVop ? item.yyId : item.goodsId,
         number: item.number,
         logisticsType: 0,
         inviter_id: 0
@@ -895,14 +897,20 @@ Page({
         })
         _goodsJsonStr.goodsAdditionList = goodsAdditionList
       }
-      _goodsJsonStr.goodsId = carShopBean.goodsId
+      if (this.data.isVop) {
+        // 供应商商品：goodsId 传供应商商品编号（yyId），nativeGoodsId 传商城内的商品 id
+        _goodsJsonStr.goodsId = carShopBean.yyId
+        _goodsJsonStr.nativeGoodsId = carShopBean.goodsId
+      } else {
+        _goodsJsonStr.goodsId = carShopBean.goodsId
+      }
       _goodsJsonStr.number = carShopBean.number
       _goodsJsonStr.logisticsType = 0
       _goodsJsonStr.inviter_id = inviter_id
       goodsJsonStr.push(_goodsJsonStr)
 
     }
-    if (this.data.shopCarType == 1) {
+    if (this.data.shopCarType == 1 || this.data.isVop) {
       // vop 商品必须快递
       isNeedLogistics = 1
     }

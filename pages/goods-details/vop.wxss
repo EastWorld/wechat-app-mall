@@ -665,3 +665,42 @@ swiper-item image {
   color: #666;
   font-size: 26rpx;
 }
+.self-sell-tag {
+  display: inline-block;
+  margin-right: 10rpx;
+  padding: 0 10rpx;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  color: #fff;
+  background: #e64340;
+  border-radius: 6rpx;
+  vertical-align: middle;
+}
+.vop-meta {
+  padding: 8rpx 32rpx;
+  font-size: 24rpx;
+  color: #888;
+}
+.vop-meta-item {
+  margin-right: 30rpx;
+}
+.vop-info {
+  margin-top: 20rpx;
+}
+.vop-row {
+  display: flex;
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  border-bottom: 1px solid #f5f5f5;
+}
+.vop-row .k {
+  flex: none;
+  width: 190rpx;
+  color: #888;
+}
+.vop-row .v {
+  flex: 1;
+  color: #333;
+  word-break: break-all;
+}

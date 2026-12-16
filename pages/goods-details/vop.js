@@ -243,6 +243,10 @@ Page({
       res.data.wxintroduction = JSON.parse(res.data.info.introduceWechat)
     }
     if (res.code == 0) {
+      // 配送方式: 1 京东配送, 2 商家配送, 其他显示原始值
+      const logisticsTypeMap = { 1: '京东配送', 2: '商家配送' }
+      const logisticsType = res.data.info.logisticsType
+      res.data.logisticsTypeText = logisticsTypeMap[logisticsType] || (logisticsType === undefined || logisticsType === null ? '以下单时为准' : '配送类型' + logisticsType)
       this.setData(res.data)
     }
   },
@@ -458,13 +462,16 @@ Page({
       })
       return
     }
+    const goodsId = this.data.goodsId2 // 商城内的商品 id，VOP 商品与普通商品共用同一个购物车
+    if (!goodsId) {
+      wx.showToast({
+        title: '该商品暂不支持加入购物车',
+        icon: 'none'
+      })
+      return
+    }
     const token = wx.getStorageSync('token')
-    const goodsId = this.data.goodsId
-    const res = await WXAPI.jdvopCartAddV2({
-      token,
-      goodsId,
-      number: this.data.buyNumber
-    })
+    const res = await WXAPI.shippingCarInfoAddItem(token, goodsId, this.data.buyNumber, [], [])
     if (res.code != 0) {
       wx.showToast({
         title: res.msg,
@@ -510,7 +517,8 @@ Page({
    */
   buliduBuyNowInfo: function(shoptype) {
     var shopCarMap = {};
-    shopCarMap.goodsId = this.data.goodsId;
+    shopCarMap.goodsId = this.data.goodsId2 || this.data.goodsId; // 商城内的商品 id
+    shopCarMap.yyId = this.data.goodsId; // 供应商商品编号
     shopCarMap.pic = this.data.imageDomain + this.data.price.pic;
     shopCarMap.name = this.data.price.skuName;
     shopCarMap.price = this.data.price.priceSale;

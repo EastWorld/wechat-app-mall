@@ -35,8 +35,50 @@
           </view>
         </view>
       </view>
-      <view class="goods-title">{{price.skuName}}</view>
+      <view class="goods-title"><text wx:if="{{info.selfSellType == 1}}" class="self-sell-tag">自营</text>{{price.skuName}}</view>
       <view class="characteristic">{{goodsDetail.basicInfo.characteristic}}</view>
+      <view class="vop-meta">
+        <text class="vop-meta-item">配送方式：{{logisticsTypeText}}</text>
+        <text wx:if="{{price.priceMarket && price.priceMarket > 0}}" class="vop-meta-item">市场价：¥{{price.priceMarket}}</text>
+      </view>
+    </view>
+
+    <view class="goods-des-info vop-info" wx:if="{{info}}">
+      <view class="label-title" style="border-bottom:1px solid #eee;">商品信息</view>
+      <view class="vop-row" wx:if="{{info.brandName}}"><view class="k">品牌</view><view class="v">{{info.brandName}}</view></view>
+      <view class="vop-row" wx:if="{{info.spuName}}"><view class="k">商品名称</view><view class="v">{{info.spuName}}</view></view>
+      <view class="vop-row" wx:if="{{info.wareInfo}}"><view class="k">商品简介</view><view class="v">{{info.wareInfo}}</view></view>
+      <view class="vop-row" wx:if="{{info.seoModel}}"><view class="k">型号</view><view class="v">{{info.seoModel}}</view></view>
+      <view class="vop-row" wx:if="{{info.color}}"><view class="k">颜色/规格</view><view class="v">{{info.color}}</view></view>
+      <view class="vop-row" wx:if="{{info.size}}"><view class="k">尺码</view><view class="v">{{info.size}}</view></view>
+      <view class="vop-row" wx:if="{{info.productArea}}"><view class="k">产地</view><view class="v">{{info.productArea}}</view></view>
+      <view class="vop-row" wx:if="{{info.saleUnit}}"><view class="k">销售单位</view><view class="v">{{info.saleUnit}}</view></view>
+      <view class="vop-row" wx:if="{{info.weight}}"><view class="k">重量</view><view class="v">{{info.weight}} kg</view></view>
+      <view class="vop-row" wx:if="{{info.length || info.width || info.height}}"><view class="k">包装尺寸</view><view class="v">{{info.length}} × {{info.width}} × {{info.height}} mm</view></view>
+      <view class="vop-row" wx:if="{{info.warrantDesc}}"><view class="k">质保</view><view class="v">{{info.warrantDesc}}</view></view>
+      <view class="vop-row"><view class="k">配送方式</view><view class="v">{{logisticsTypeText}}</view></view>
+      <view class="vop-row"><view class="k">销售方</view><view class="v">{{info.selfSellType == 1 ? '自营' : '非自营'}}</view></view>
+      <view class="vop-row" wx:if="{{info.taxRatePercentage || info.taxRatePercentage === 0}}"><view class="k">税率</view><view class="v">{{info.taxRatePercentage}}%</view></view>
+      <view class="vop-row" wx:if="{{info.taxCode}}"><view class="k">税收编码</view><view class="v">{{info.taxCode}}</view></view>
+      <view class="vop-row" wx:if="{{info.saveEnergyType == 1}}"><view class="k">节能</view><view class="v">节能产品</view></view>
+      <view class="vop-row" wx:if="{{info.skuId}}"><view class="k">商品编号</view><view class="v">{{info.skuId}}</view></view>
+      <view class="vop-row" wx:if="{{info.spuId}}"><view class="k">SPU编号</view><view class="v">{{info.spuId}}</view></view>
+    </view>
+
+    <view class="goods-des-info vop-info" wx:if="{{info.categoryAttrList && info.categoryAttrList.length > 0}}">
+      <view class="label-title" style="border-bottom:1px solid #eee;">商品属性</view>
+      <view class="vop-row" wx:for="{{info.categoryAttrList}}" wx:key="cateAttrName">
+        <view class="k">{{item.cateAttrName}}</view>
+        <view class="v"><block wx:for="{{item.cateAttrValList}}" wx:for-item="vals" wx:for-index="vi" wx:key="*this"><block wx:for="{{vals}}" wx:for-item="val" wx:for-index="vj" wx:key="*this">{{val}} </block></block></view>
+      </view>
+    </view>
+
+    <view class="goods-des-info vop-info" wx:for="{{info.paramGroupAttrList}}" wx:for-item="group" wx:key="paramGroupName">
+      <view class="label-title" style="border-bottom:1px solid #eee;">规格参数 · {{group.paramGroupName}}</view>
+      <view class="vop-row" wx:for="{{group.paramAttributeList}}" wx:for-item="attr" wx:key="paramAttrName">
+        <view class="k">{{attr.paramAttrName}}</view>
+        <view class="v"><block wx:for="{{attr.paramAttrValList}}" wx:for-item="vals" wx:key="*this"><block wx:for="{{vals}}" wx:for-item="val" wx:key="*this">{{val}} </block></block></view>
+      </view>
     </view>
 
     <view class="goods-des-info" style="margin-top:35rpx;" wx:if="{{pingtuanList}}">

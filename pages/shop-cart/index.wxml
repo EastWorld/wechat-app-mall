@@ -1,19 +1,125 @@
-<!--index.wxml-->
-<import src="../template-cart/template-cart.wxml" />
+<!--pages/shop-cart/index.wxml-->
+<view class="page {{sections.length > 0 ? 'has-bar' : ''}}">
 
-<view class="container">
-  <van-tabs wx:if="{{ shopping_cart_vop_open == 1 }}" custom-class="vtabs" shopCarType="{{ shopCarType }}" bind:change="onChange">
-    <van-tab title="自营商品">
-      <template is="{{shippingCarInfo.items.length > 0 ? 'cart-goods-list' : 'no-goods'}}"
-  data="{{...shippingCarInfo, saveHidden, allSelect, noSelect,shopCarType}}"></template>
-    </van-tab>
-    <van-tab title="云货架">
-      <template is="{{shippingCarInfo.items.length > 0 ? 'cart-goods-list' : 'no-goods'}}"
-  data="{{...shippingCarInfo, saveHidden, allSelect, noSelect,shopCarType}}"></template>
-    </van-tab>
-  </van-tabs>
-  <template wx:else is="{{shippingCarInfo.items.length > 0 ? 'cart-goods-list' : 'no-goods'}}"
-  data="{{...shippingCarInfo, saveHidden, allSelect, noSelect,shopCarType}}"></template>
+  <!-- ================= 有商品 ================= -->
+  <block wx:if="{{sections.length > 0}}">
+    <!-- 顶部概览 -->
+    <view class="head">
+      <view class="head-main">
+        <view class="head-title">我的购物车</view>
+        <view class="head-sub">共 {{totalNumber}} 件商品</view>
+      </view>
+      <view class="head-edit" bindtap="toggleEdit">{{editing ? '完成' : '管理'}}</view>
+    </view>
 
-  
+    <!-- 两类商品同时存在时的结算规则提示 -->
+    <view class="rule-tip" wx:if="{{hasMixed}}">
+      <van-icon name="info-o" size="15px" />
+      <text>自营商品与供应商商品需分开结算，一次只能选择其中一类</text>
+    </view>
+
+    <!-- 分区：自营商品 / 供应商商品 -->
+    <view class="section sec-{{sec.type}} {{sec.locked ? 'locked' : ''}}" wx:for="{{sections}}" wx:for-item="sec" wx:key="type">
+      <view class="sec-head">
+        <view class="check {{sec.allSelected ? 'on' : ''}} {{sec.noSelectable ? 'off' : ''}}" bindtap="toggleSection" data-type="{{sec.type}}">
+          <van-icon wx:if="{{sec.allSelected}}" name="success" size="12px" color="#fff" />
+        </view>
+        <view class="sec-badge">{{sec.type == 'vop' ? '供应商' : '自营'}}</view>
+        <view class="sec-title">{{sec.title}}</view>
+        <view class="sec-count">{{sec.count}} 件</view>
+        <view class="sec-lock" wx:if="{{sec.locked}}">已选另一类，点选将切换</view>
+      </view>
+
+      <block wx:for="{{sec.groups}}" wx:for-item="group" wx:key="shopId">
+        <view class="shop-name" wx:if="{{group.shopName}}">
+          <van-icon name="shop-o" size="14px" color="#666" />
+          <text>{{group.shopName}}</text>
+        </view>
+
+        <van-swipe-cell wx:for="{{group.items}}" wx:key="key" right-width="{{ 72 }}">
+          <view class="item {{item.disabled ? 'disabled' : ''}}">
+            <view class="check {{item.selected ? 'on' : ''}} {{item.disabled ? 'off' : ''}}" bindtap="toggleItem" data-key="{{item.key}}">
+              <van-icon wx:if="{{item.selected}}" name="success" size="12px" color="#fff" />
+            </view>
+            <view class="pic" bindtap="goDetail" data-key="{{item.key}}">
+              <image mode="aspectFill" src="{{item.pic}}" />
+              <view class="pic-mask" wx:if="{{item.disabled}}">{{item.status == 1 ? '已下架' : '已售罄'}}</view>
+            </view>
+            <view class="info">
+              <view class="name" bindtap="goDetail" data-key="{{item.key}}">{{item.name}}</view>
+              <view class="spec" wx:if="{{item.sku.length > 0 || item.additions.length > 0}}">
+                <block wx:for="{{item.sku}}" wx:for-item="option" wx:key="index">{{option.optionName}}:{{option.optionValueName}} </block>
+                <block wx:for="{{item.additions}}" wx:for-item="option" wx:key="index">{{option.pname}}:{{option.name}} </block>
+              </view>
+              <view class="row">
+                <view class="price"><text class="sym">¥</text>{{item.price}}</view>
+                <view class="stepper" wx:if="{{!item.disabled}}">
+                  <view class="btn" catchtap="jianBtnTap" data-key="{{item.key}}">-</view>
+                  <input class="num" type="number" value="{{item.number}}" data-key="{{item.key}}" bindblur="changeCarNumber" />
+                  <view class="btn" catchtap="jiaBtnTap" data-key="{{item.key}}">+</view>
+                </view>
+                <view class="qty" wx:else>x{{item.number}}</view>
+              </view>
+            </view>
+          </view>
+          <view slot="right" class="swipe-del" bindtap="delItem" data-key="{{item.key}}">删除</view>
+        </van-swipe-cell>
+      </block>
+    </view>
+
+    <!-- 底部结算栏 -->
+    <view class="bar" wx:if="{{!editing}}">
+      <view class="bar-left">
+        <view class="bar-type {{checkoutType}}" wx:if="{{checkoutType}}">{{checkoutType == 'vop' ? '供应商商品' : '自营商品'}}</view>
+        <view class="bar-total">
+          <text class="lab">合计</text>
+          <text class="sym">¥</text><text class="amount">{{price}}</text>
+          <text class="score" wx:if="{{score > 0}}">+{{score}}积分</text>
+        </view>
+      </view>
+      <view class="bar-btn {{checkoutType}} {{selectedNumber > 0 ? '' : 'disabled'}}" bindtap="toPay">去结算{{selectedNumber > 0 ? '(' + selectedNumber + ')' : ''}}</view>
+    </view>
+    <view class="bar" wx:else>
+      <view class="bar-left"><view class="bar-total"><text class="lab">选择商品后可批量删除</text></view></view>
+      <view class="bar-btn del" bindtap="delSelected">删除所选</view>
+    </view>
+  </block>
+
+  <!-- ================= 空购物车 / 未登录 ================= -->
+  <block wx:elif="{{loaded}}">
+    <view class="empty">
+      <image class="empty-img" mode="aspectFit" src="https://dcdn.it120.cc/2021/03/02/11544ab7-38ca-4570-a876-cbfd39720367.png" />
+      <view class="empty-title">{{logged ? '购物车空空如也' : '登录后查看购物车'}}</view>
+      <view class="empty-desc">{{logged ? '挑几件喜欢的好物，下面是为你精选的推荐' : '登录后可同步你的购物车商品'}}</view>
+      <view class="empty-btn" wx:if="{{logged}}" bindtap="toIndexPage">去逛逛</view>
+      <view class="empty-btn" wx:else bindtap="toLogin">去登录</view>
+    </view>
+
+    <view class="rec" wx:if="{{goodsRecommend.length > 0}}">
+      <view class="rec-head">
+        <view class="rec-title"><view class="rec-bar"></view>爆品推荐</view>
+        <view class="rec-more" bindtap="moreRecommend">更多 ></view>
+      </view>
+      <view class="rec-grid">
+        <view class="rec-card" wx:for="{{goodsRecommend}}" wx:key="id" bindtap="toRecommendDetail" data-id="{{item.id}}" data-supplytype="{{item.supplyType}}" data-yyid="{{item.yyId}}">
+          <image class="rec-pic" mode="aspectFill" src="{{item.pic}}" lazy-load />
+          <view class="rec-info">
+            <view class="rec-name">{{item.name}}</view>
+            <view class="rec-desc" wx:if="{{item.characteristic}}">{{item.characteristic}}</view>
+            <view class="rec-price-row">
+              <block wx:if="{{item.minPrice > 0}}">
+                <text class="sym">¥</text><text class="rec-price">{{item.minPrice}}</text>
+                <text class="rec-score" wx:if="{{item.minScore > 0}}">+{{item.minScore}}积分</text>
+              </block>
+              <block wx:elif="{{item.minScore > 0}}">
+                <text class="rec-price">{{item.minScore}}</text><text class="sym">积分</text>
+              </block>
+              <text wx:else class="rec-free">免费</text>
+              <text class="rec-ori" wx:if="{{item.originalPrice > 0 && item.originalPrice > item.minPrice}}">¥{{item.originalPrice}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
 </view>

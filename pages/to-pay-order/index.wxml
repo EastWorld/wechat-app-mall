@@ -98,7 +98,7 @@
       <van-cell wx:if="{{hasDeliveryConflict}}" title="配送方式" value="商品配送方式冲突，请拆分订单" value-class="delivery-conflict-tip" />
 
       <!-- 可选配送（deliveryMode == 'optional'），保留原有逻辑 -->
-      <van-cell wx:elif="{{deliveryMode == 'optional' && shopCarType == 0 && isNeedLogistics > 0}}" title="配送方式">
+      <van-cell wx:elif="{{deliveryMode == 'optional' && shopCarType == 0 && !isVop && isNeedLogistics > 0}}" title="配送方式">
         <view slot="">
           <radio-group bindchange="radioChange">
             <label class="radio">
@@ -111,7 +111,7 @@
         </view>
       </van-cell>
       <!-- VOP 云货架（shopCarType == 1），保持原有"配送地址"标题 -->
-      <van-cell wx:if="{{shopCarType == 1 && !isVirtualOrder}}" title="配送地址" />
+      <van-cell wx:if="{{(shopCarType == 1 || isVop) && !isVirtualOrder}}" title="配送地址" />
 
       <!-- 强制自提：显示门店选择和联系方式 -->
       <picker wx:if="{{peisongType == 'zq' && !isVirtualOrder && !hasDeliveryConflict && shops}}" bindchange="shopSelect" value="{{shopIndex}}" range="{{shops}}" range-key="name">
@@ -164,7 +164,7 @@
           bind:change="extRequiredChange"
         />
       </block>
-      <view wx:if="{{shopCarType == 0}}" class="remark-box">
+      <view wx:if="{{shopCarType == 0 && !isVop}}" class="remark-box">
         <view class="remark-label">备注</view>
         <textarea
           class="remark-textarea"

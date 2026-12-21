@@ -35,11 +35,26 @@
 
   <scroll-view class="goods-container" scroll-y="true" scroll-top="{{scrolltop}}" wx:if='{{onLoadStatus}}' bindscrolltolower="goodsGoBottom">
     <!-- categorySecondPos == 0：右侧顶部显示二级分类 tabs -->
-    <van-tabs wx:if="{{ categorySecondPos != 1 && categoryMod != 2 && categorySelected.childs && categorySelected.childs.length > 0 }}" custom-class="llargada" bind:change="onSecondCategoryClick" ellipsis="{{ false }}">
+    <van-tabs wx:if="{{ categorySecondPos == 0 && categoryMod != 2 && categorySelected.childs && categorySelected.childs.length > 0 }}" custom-class="llargada" bind:change="onSecondCategoryClick" ellipsis="{{ false }}">
       <van-tab title="全部"></van-tab>
       <van-tab wx:for="{{categorySelected.childs}}" wx:key="id" title="{{ item.name }}"></van-tab>
     </van-tabs>
-    <van-empty wx:if="{{categoryMod != 2 &&  !currentGoods}}" description="暂无商品" />
+    <van-empty wx:if="{{categoryMod != 2 && categorySecondPos != 2 && !currentGoods}}" description="暂无商品" />
+    <!-- categorySecondPos == 2: right side shows second-level icon grid (JD style) -->
+    <block wx:if="{{ categorySecondPos == 2 }}">
+      <image wx:if="{{ adPosition }}" class="adPosition" src="{{adPosition.val}}" mode="widthFix" data-url="{{adPosition.url}}" bindtap="adPositionClick"></image>
+      <view class="sec-title">
+        <text>{{ categorySelected.name }}</text>
+        <navigator class="sec-all" url="/pages/goods/list?categoryId={{ categorySelected.id }}">全部 ></navigator>
+      </view>
+      <view class="sec-grid" wx:if="{{ categorySelected.childs && categorySelected.childs.length > 0 }}">
+        <navigator class="sec-item" wx:for="{{ categorySelected.childs }}" wx:key="id" url="/pages/goods/list?categoryId={{ item.id }}">
+          <image class="sec-icon" mode="aspectFill" src="{{ item.icon }}"></image>
+          <view class="sec-name">{{ item.name }}</view>
+        </navigator>
+      </view>
+      <van-empty wx:else description="暂无子分类" />
+    </block>
     <block wx:if="{{ categoryMod == 2 }}">
       <van-cell title="{{ categorySelected.name }}" is-link url="/pages/goods/list?categoryId={{ categorySelected.id }}" />
       <image wx:if="{{ adPosition }}" class="adPosition" mode="aspectFill" src="{{adPosition.val}}" mode="widthFix" data-url="{{adPosition.url}}" bindtap="adPositionClick"></image>

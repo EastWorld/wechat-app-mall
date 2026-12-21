@@ -183,18 +183,19 @@ page {
   white-space: nowrap;
 }
 
-/* ========== 分类导航 ========== */
+/* ========== 分类导航（金刚区） ========== */
 .jd-category-container {
   background: #FFFFFF;
-  padding: 28rpx 16rpx 32rpx;
+  padding: 32rpx 12rpx 28rpx;
   margin: 0 24rpx 20rpx;
-  border-radius: 16rpx;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(31, 41, 55, 0.06);
 }
 
 .jd-category-grid {
   display: flex;
   flex-wrap: wrap;
+  row-gap: 28rpx;
 }
 
 .jd-category-item {
@@ -202,55 +203,38 @@ page {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 24rpx;
+}
+
+.jd-category-item:active {
+  opacity: 0.7;
 }
 
 .jd-category-icon-wrap {
-  width: 88rpx;
-  height: 88rpx;
+  width: 96rpx;
+  height: 96rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 12rpx;
-  border-radius: 16rpx;
-  background: linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 100%);
-  box-shadow: 0 2rpx 8rpx rgba(228, 57, 60, 0.1);
-  transition: all 0.3s ease;
+  margin-bottom: 14rpx;
+  border-radius: 32rpx;
+  background: #F6F7F9;
+  overflow: hidden;
 }
 
 .jd-category-icon-wrap image {
-  width: 88rpx;
-  height: 88rpx;
+  width: 96rpx;
+  height: 96rpx;
 }
 
 .jd-category-name {
-  font-size: 24rpx;
-  color: #333;
+  font-size: 23rpx;
+  color: #4B5563;
   text-align: center;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-/* ========== 公告通知 ========== */
-.jd-notice-container {
-  margin: 0 24rpx 20rpx;
-  border-radius: 12rpx;
-  overflow: hidden;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
-}
-
-.jd-notice-swiper {
-  height: 72rpx;
-}
-
-.jd-notice-icon {
-  width: 120rpx;
-  height: 32rpx;
-  margin-right: 16rpx;
-}
-
 /* ========== 主容器 ========== */
 .jd-main-container {
   min-height: 100vh;
@@ -938,52 +922,52 @@ page {
 /* ========== 公告区块（重新设计） ========== */
 .jd-notice-container {
   margin: 0 24rpx 20rpx;
-  border-radius: 12rpx;
+  border-radius: 20rpx;
   overflow: hidden;
   background: #FFFFFF;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8rpx 28rpx rgba(31, 41, 55, 0.06);
 }
 
 .jd-notice-header {
   display: flex;
   align-items: center;
-  height: 76rpx;
-  padding: 0 20rpx 0 0;
+  height: 80rpx;
+  padding: 0 24rpx;
 }
 
 .jd-notice-badge {
   flex-shrink: 0;
-  background: linear-gradient(135deg, #FF6B6B 0%, #E4393C 100%);
-  height: 100%;
   display: flex;
   align-items: center;
-  padding: 0 24rpx;
-  border-radius: 12rpx 0 16rpx 12rpx;
+  height: 36rpx;
+  padding: 0 14rpx;
+  border-radius: 8rpx;
+  background: #FFF1F0;
+  border: 1rpx solid rgba(228, 57, 60, 0.35);
 }
 
 .jd-notice-badge-text {
-  font-size: 26rpx;
-  font-weight: bold;
-  color: #FFFFFF;
-  letter-spacing: 4rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #E4393C;
+  line-height: 1;
 }
 
 .jd-notice-swiper {
   flex: 1;
-  height: 76rpx;
-  margin: 0 16rpx;
+  height: 80rpx;
+  margin: 0 16rpx 0 18rpx;
 }
 
 .jd-notice-text-item {
   display: flex;
   align-items: center;
-  height: 76rpx;
+  height: 80rpx;
 }
 
 .jd-notice-text {
-  font-size: 27rpx;
-  color: #333;
-  line-height: 1.4;
+  font-size: 26rpx;
+  color: #4B5563;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -992,11 +976,10 @@ page {
 
 .jd-notice-arrow {
   flex-shrink: 0;
-  font-size: 36rpx;
-  color: #CCC;
+  font-size: 34rpx;
+  color: #C0C4CC;
   line-height: 1;
 }
-
 /* ========== 分类专区 ========== */
 .jd-cate-zone {
   margin: 0 0 32rpx;

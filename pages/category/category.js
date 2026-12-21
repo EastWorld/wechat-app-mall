@@ -81,7 +81,7 @@ Page({
     }
   },
   async getGoodsList() {
-    if (this.data.categoryMod == 2) {
+    if (this.data.categoryMod == 2 || this.data.categorySecondPos == 2) {
       return
     }
     wx.showLoading({

@@ -109,6 +109,129 @@ Page({
         orderDetail: res.data,
         orderStores
       })
+      this.startCountdown(res.data.orderInfo)
+    },
+    onHide() {
+      this.clearCountdown()
+    },
+    onUnload() {
+      this.clearCountdown()
+    },
+    clearCountdown() {
+      if (this.countdownTimer) {
+        clearInterval(this.countdownTimer)
+        this.countdownTimer = null
+      }
+    },
+    // 待支付且接口返回 nearbyCloseMillis (< 500) 时，展示支付倒计时
+    // nearbyCloseMillis 单位为毫秒；阈值 500 为分钟数，换算成毫秒后比较
+    startCountdown(orderInfo) {
+      this.clearCountdown()
+      const THRESHOLD_MILLIS = 500 * 60 * 1000
+      const v = orderInfo && orderInfo.nearbyCloseMillis
+      if (!orderInfo || orderInfo.status != 0 || v === undefined || v === null || v === '' || Number(v) >= THRESHOLD_MILLIS) {
+        this.setData({ countdownShow: false })
+        return
+      }
+      const endAt = Date.now() + Number(v)
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000))
+        const mm = Math.floor(left / 60)
+        const ss = left % 60
+        this.setData({
+          countdownShow: true,
+          countdownMinutes: Math.max(1, Math.ceil(left / 60)),
+          countdownText: (mm < 10 ? '0' + mm : mm) + ':' + (ss < 10 ? '0' + ss : ss)
+        })
+        if (left <= 0) {
+          this.clearCountdown()
+          this.orderDetail()
+        }
+      }
+      tick()
+      this.countdownTimer = setInterval(tick, 1000)
+    },
+    toPayTap() {
+      if (this.payButtonClicked) {
+        wx.showToast({ title: '休息一下~', icon: 'none' })
+        return
+      }
+      this.payButtonClicked = true
+      setTimeout(() => {
+        this.payButtonClicked = false
+      }, 3000)
+      const that = this
+      const orderInfo = this.data.orderDetail.orderInfo
+      const orderId = orderInfo.id
+      let money = orderInfo.amountReal
+      const needScore = orderInfo.score || 0
+      WXAPI.userAmount(wx.getStorageSync('token')).then(function (res) {
+        if (res.code != 0) {
+          wx.showModal({
+            title: '错误',
+            content: '无法获取用户资金信息',
+            showCancel: false
+          })
+          return
+        }
+        if (wx.getStorageSync('order_pay_user_balance') != '1') {
+          res.data.balance = 0
+        }
+        if (res.data.score < needScore) {
+          wx.showToast({ title: '您的积分不足，无法支付', icon: 'none' })
+          return
+        }
+        let _msg = '订单金额: ' + money + ' 元'
+        if (res.data.balance > 0) {
+          _msg += ',可用余额为 ' + res.data.balance + ' 元'
+          if (money - res.data.balance > 0) {
+            _msg += ',仍需微信支付 ' + (money - res.data.balance).toFixed(2) + ' 元'
+          }
+        }
+        if (needScore > 0) {
+          _msg += ',并扣除 ' + needScore + ' 积分'
+        }
+        money = money - res.data.balance
+        wx.showModal({
+          title: '请确认支付',
+          content: _msg,
+          confirmText: '确认支付',
+          cancelText: '取消支付',
+          success: function (res) {
+            if (res.confirm) {
+              that._toPayTap(orderId, money)
+            }
+          }
+        })
+      })
+    },
+    _toPayTap(orderId, money) {
+      if (money <= 0) {
+        // 余额足够，直接支付
+        WXAPI.orderPay(wx.getStorageSync('token'), orderId).then(res => {
+          if (res.code != 0) {
+            wx.showModal({ content: res.msg, showCancel: false })
+            return
+          }
+          this.orderDetail()
+        })
+      } else {
+        this.setData({
+          money,
+          paymentShow: true,
+          nextAction: {
+            type: 0,
+            id: orderId
+          }
+        })
+      }
+    },
+    paymentOk() {
+      this.setData({ paymentShow: false })
+      this.orderDetail()
+    },
+    paymentCancel() {
+      this.setData({ paymentShow: false })
     },
     wuliuDetailsTap:function(e){
       var orderId = e.currentTarget.dataset.id;

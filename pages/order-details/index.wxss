@@ -821,3 +821,33 @@ button::after {
   0%, 100% { transform: translateY(0); }
   50%       { transform: translateY(-6rpx); }
 }
+
+/* 支付倒计时 */
+.pay-countdown {
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.25);
+}
+.pay-countdown-tip {
+  font-size: 26rpx;
+  color: #fff;
+}
+.pay-countdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+.pay-countdown-time {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #fff;
+}
+.pay-countdown-btn {
+  padding: 14rpx 44rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #764ba2;
+  background: #fff;
+  border-radius: 40rpx;
+}

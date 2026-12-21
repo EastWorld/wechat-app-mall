@@ -14,6 +14,13 @@
         <view class="order-number-text">订单编号：{{orderDetail.orderInfo.orderNumber}}</view>
       </view>
     </view>
+    <view wx:if="{{ countdownShow }}" class="pay-countdown">
+      <view class="pay-countdown-tip">请在 {{ countdownMinutes }} 分钟内完成支付，否则订单将被自动关闭</view>
+      <view class="pay-countdown-row">
+        <view class="pay-countdown-time">剩余 {{ countdownText }}</view>
+        <view class="pay-countdown-btn" bind:tap="toPayTap">立即付款</view>
+      </view>
+    </view>
   </view>
 
   <!-- 物流信息卡片 -->
@@ -342,3 +349,11 @@
     <text class="kf-float-btn-sub">在线服务</text>
   </view>
 </button>
+<payment
+  money="{{ money }}"
+  remark="支付订单 ：{{ orderDetail.orderInfo.id }}"
+  nextAction="{{ nextAction }}"
+  show="{{ paymentShow }}"
+  bind:cancel="paymentCancel"
+  bind:ok="paymentOk"
+/>

@@ -88,15 +88,6 @@ module.exports = {
     subDomain = subD;
   },
   request: request,
-  queryMobileLocation: function queryMobileLocation() {
-    var mobile = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-    return request('/common/mobile-segment/location', false, 'get', {
-      mobile: mobile
-    });
-  },
-  nextMobileSegment: function nextMobileSegment(data) {
-    return request('/common/mobile-segment/next', false, 'post', data);
-  },
   queryMobileLocationV2: function queryMobileLocationV2() {
     var mobile = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
     return request(COMMON_BASE_URL + subDomain + '/common/mobile-segment/location', false, 'get', {
@@ -105,14 +96,6 @@ module.exports = {
   },
   nextMobileSegmentV2: function nextMobileSegmentV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/common/mobile-segment/next', false, 'post', data);
-  },
-  gpsDistance: function gpsDistance(data) {
-    return request('/common/map/qq/distance', false, 'post', data);
-  },
-  commonIP: function commonIP(ip) {
-    return request('/common/ip', false, 'get', {
-      ip: ip
-    });
   },
   commonIPV2: function commonIPV2() {
     var ip = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
@@ -272,19 +255,9 @@ module.exports = {
     });
   },
   checkReferrer: function checkReferrer(referrer) {
-    return request('/user/check-referrer', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/check-referrer', false, 'get', {
       referrer: referrer
     });
-  },
-  addTempleMsgFormid: function addTempleMsgFormid(token, type, formId) {
-    return request('/template-msg/wxa/formId', true, 'post', {
-      token: token,
-      type: type,
-      formId: formId
-    });
-  },
-  sendTempleMsg: function sendTempleMsg(data) {
-    return request('/template-msg/put', true, 'post', data);
   },
   payVariableUrl: function payVariableUrl(url, data) {
     return request(url, true, 'post', data);
@@ -335,7 +308,7 @@ module.exports = {
     });
   },
   wxpaySaobei: function wxpaySaobei(data) {
-    return request('/pay/lcsw/wxapp', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/pay/lcsw/wxapp', false, 'post', data);
   },
   wxpayWepayez: function wxpayWepayez(data) {
     return request(COMMON_BASE_URL + subDomain + '/pay/wepayez/wxapp', false, 'post', data);
@@ -344,13 +317,13 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/pay/payxpert/wxapp', false, 'post', data);
   },
   wxpayIPaynow: function wxpayIPaynow(data) {
-    return request('/pay/ipaynow/wxapp', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/pay/ipaynow/wxapp', false, 'post', data);
   },
   ccvvPayWxapp: function ccvvPayWxapp(data) {
     return request(COMMON_BASE_URL + subDomain + '/pay/ccvv/wxapp', false, 'post', data);
   },
   wxpayAirwallex: function wxpayAirwallex(data) {
-    return request('/pay/airwallex/wxapp', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/pay/airwallex/wxapp', false, 'post', data);
   },
   wxSphGetpaymentparams: function wxSphGetpaymentparams(token, orderId) {
     return request(COMMON_BASE_URL + subDomain + '/pay/wxsph/getpaymentparams', false, 'post', {
@@ -471,10 +444,10 @@ module.exports = {
     });
   },
   wxmpAuth: function wxmpAuth(data) {
-    return request('/user/wxmp/auth', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxmp/auth', false, 'post', data);
   },
   wxmpLogin: function wxmpLogin(data) {
-    return request('/user/wxmp/login', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxmp/login', false, 'post', data);
   },
   register_complex: function register_complex(data) {
     return request(COMMON_BASE_URL + subDomain + '/user/wxapp/register/complex', false, 'post', data);
@@ -600,7 +573,7 @@ module.exports = {
     });
   },
   goodsStatistics: function goodsStatistics(data) {
-    return request('/shop/goods/statistics/days', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/shop/goods/statistics/days', false, 'post', data);
   },
   goodsUseless: function goodsUseless(data) {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/useful', false, 'post', data);
@@ -651,18 +624,6 @@ module.exports = {
   goodsReputationV2: function goodsReputationV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/reputation/v2', false, 'post', data);
   },
-  myBuyGoodsHis: function myBuyGoodsHis(data) {
-    return request('/shop/goods/his/list', true, 'post', data);
-  },
-  myBuyGoodsHisDelete: function myBuyGoodsHisDelete(token) {
-    var id = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
-    var goodsId = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
-    return request('/shop/goods/his/delete', true, 'post', {
-      token: token,
-      id: id,
-      goodsId: goodsId
-    });
-  },
   myBuyGoodsHisV2: function myBuyGoodsHisV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/his/list', false, 'post', data);
   },
@@ -674,9 +635,6 @@ module.exports = {
       id: id,
       goodsId: goodsId
     });
-  },
-  goodsFavList: function goodsFavList(data) {
-    return request('/shop/goods/fav/list', true, 'post', data);
   },
   goodsFavListV2: function goodsFavListV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/fav/list/v2', false, 'post', data);
@@ -803,11 +761,6 @@ module.exports = {
       token: token
     });
   },
-  queryAddress: function queryAddress(token) {
-    return request('/user/shipping-address/list', true, 'get', {
-      token: token
-    });
-  },
   queryAddressV2: function queryAddressV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/user/shipping-address/list/v2', false, 'post', data);
   },
@@ -866,32 +819,26 @@ module.exports = {
   pingtuanMyJoined: function pingtuanMyJoined(data) {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/pingtuan/my-join-list', false, 'post', data);
   },
-  friendlyPartnerList: function friendlyPartnerList() {
-    var type = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-    return request('/friendly-partner/list', true, 'post', {
-      type: type
-    });
-  },
   friendlyPartnerListV2: function friendlyPartnerListV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/friendly-partner/list', false, 'post', data);
   },
   friendList: function friendList(data) {
-    return request('/user/friend/list', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/friend/list', false, 'post', data);
   },
   addFriend: function addFriend(token, uid) {
-    return request('/user/friend/add', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/user/friend/add', false, 'post', {
       token: token,
       uid: uid
     });
   },
   deleteFriend: function deleteFriend(token, uid) {
-    return request('/user/friend/delete', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/user/friend/delete', false, 'post', {
       token: token,
       uid: uid
     });
   },
   friendUserDetail: function friendUserDetail(token, uid) {
-    return request('/user/friend/detail', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/friend/detail', false, 'get', {
       token: token,
       uid: uid
     });
@@ -1090,27 +1037,6 @@ module.exports = {
       orderId: orderId
     });
   },
-  withDrawApply: function withDrawApply(token, money) {
-    return request('/user/withDraw/apply', true, 'post', {
-      money: money,
-      token: token
-    });
-  },
-  withDrawApplyV2: function withDrawApplyV2(data) {
-    return request('/user/withDraw/apply', true, 'post', data);
-  },
-  withDrawDetail: function withDrawDetail(token, id) {
-    return request('/user/withDraw/detail', true, 'get', {
-      token: token,
-      id: id
-    });
-  },
-  withDrawLogs: function withDrawLogs(data) {
-    return request('/user/withDraw/list', true, 'post', data);
-  },
-  withDrawSetting: function withDrawSetting() {
-    return request('/user/withDraw/setting', true, 'get');
-  },
   withDrawApplyV3: function withDrawApplyV3(data) {
     return request(COMMON_BASE_URL + subDomain + '/user/withdrawal/apply', true, 'post', data);
   },
@@ -1125,36 +1051,6 @@ module.exports = {
   },
   wxpayRequestMerchantTransferV2: function wxpayRequestMerchantTransferV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/user/withdrawal/requestMerchantTransfer', true, 'get', data);
-  },
-  province: function province() {
-    return request('/common/region/v2/province', false, 'get');
-  },
-  city: function city() {
-    return request('/common/region/v2/city', false, 'get');
-  },
-  districts: function districts() {
-    return request('/common/region/v2/districts', false, 'get');
-  },
-  streets: function streets() {
-    return request('/common/region/v2/streets', false, 'get');
-  },
-  nextRegion: function nextRegion(pid) {
-    return request('/common/region/v2/child', false, 'get', {
-      pid: pid
-    });
-  },
-  regionInfo: function regionInfo(id) {
-    return request('/common/region/v2/info', false, 'get', {
-      id: id
-    });
-  },
-  regionInfoBatch: function regionInfoBatch(ids) {
-    return request('/common/region/v2/infoBatch', false, 'get', {
-      ids: ids
-    });
-  },
-  regionSearch: function regionSearch(data) {
-    return request('/common/region/v2/search', false, 'post', data);
   },
   provinceV2: function provinceV2() {
     return request(COMMON_BASE_URL + subDomain + '/region/province', false, 'get');
@@ -1200,9 +1096,6 @@ module.exports = {
   cashLogsV3: function cashLogsV3(data) {
     return request(COMMON_BASE_URL + subDomain + '/user/cashLog/v2', false, 'post', data);
   },
-  statisticsComingOut: function statisticsComingOut(data) {
-    return request('/user/statisticsComingOut', true, 'post', data);
-  },
   statisticsComingOutV2: function statisticsComingOutV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/user/statisticsComingOut', false, 'post', data);
   },
@@ -1227,7 +1120,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/payBill/pay', false, 'post', data);
   },
   vipLevel: function vipLevel() {
-    return request('/config/vipLevel', true, 'get');
+    return request(COMMON_BASE_URL + subDomain + '/config/vipLevel', false, 'get');
   },
   fxApply: function fxApply(token, name, mobile) {
     return request(COMMON_BASE_URL + subDomain + '/saleDistribution/apply', false, 'post', {
@@ -1439,14 +1332,6 @@ module.exports = {
       });
     });
   },
-  uploadFileFromUrl: function uploadFileFromUrl() {
-    var remoteFileUrl = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-    var ext = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
-    return request('/dfs/upload/url', true, 'post', {
-      remoteFileUrl: remoteFileUrl,
-      ext: ext
-    });
-  },
   uploadFileFromUrlV2: function uploadFileFromUrlV2(data) {
     var _data = Object.assign(data, {
       subDomain: subDomain
@@ -1458,12 +1343,6 @@ module.exports = {
       subDomain: subDomain
     });
     return request('https://dfs.apifm.com/uploadByUrl', false, 'post', _data);
-  },
-  uploadFileList: function uploadFileList() {
-    var path = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-    return request('/dfs/upload/list', true, 'post', {
-      path: path
-    });
   },
   uploadFileListV2: function uploadFileListV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/dfs/upload/list/v2', false, 'post', data);
@@ -1501,54 +1380,22 @@ module.exports = {
       id: id
     });
   },
-  cmsArticles: function cmsArticles(data) {
-    return request('/cms/news/list', true, 'post', data);
-  },
-  cmsArticlesV2: function cmsArticlesV2(data) {
-    return request('/cms/news/list/v2', true, 'post', data);
-  },
   cmsArticlesV3: function cmsArticlesV3(data) {
     return request(CMS_BASE_URL + merchantId + '/cms/news/list/v2', true, 'post', data);
   },
   cmsArticleUsefulLogs: function cmsArticleUsefulLogs(data) {
     return request(CMS_BASE_URL + merchantId + '/cms/news/useful/logs', false, 'post', data);
   },
-  cmsArticleDetail: function cmsArticleDetail(id) {
-    return request('/cms/news/detail', true, 'get', {
-      id: id
-    });
-  },
-  cmsArticleDetailV2: function cmsArticleDetailV2(id) {
-    var token = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
-    return request('/cms/news/detail/v2', true, 'get', {
-      id: id,
-      token: token
-    });
-  },
   cmsArticleDetailV3: function cmsArticleDetailV3(data) {
     return request(CMS_BASE_URL + merchantId + '/cms/news/detail/v2', true, 'get', data);
-  },
-  cmsArticlePreNext: function cmsArticlePreNext(id) {
-    return request('/cms/news/preNext', true, 'get', {
-      id: id
-    });
   },
   cmsArticlePreNextV2: function cmsArticlePreNextV2(id) {
     return request(CMS_BASE_URL + merchantId + '/cms/news/preNext', true, 'get', {
       id: id
     });
   },
-  cmsArticleCreate: function cmsArticleCreate(data) {
-    return request('/cms/news/put', true, 'post', data);
-  },
   cmsArticleCreateV2: function cmsArticleCreateV2(data) {
     return request(CMS_BASE_URL + merchantId + '/cms/news/put', true, 'post', data);
-  },
-  cmsArticleDelete: function cmsArticleDelete(token, id) {
-    return request('/cms/news/del', true, 'post', {
-      token: token,
-      id: id
-    });
   },
   cmsArticleDeleteV2: function cmsArticleDeleteV2(token, id) {
     return request(CMS_BASE_URL + merchantId + '/cms/news/del', true, 'post', {
@@ -1559,37 +1406,31 @@ module.exports = {
   cmsArticleUseless: function cmsArticleUseless(data) {
     return request(CMS_BASE_URL + merchantId + '/cms/news/useful', false, 'post', data);
   },
-  cmsArticleModifyExtNumber: function cmsArticleModifyExtNumber(data) {
-    return request('/cms/news/modifyExtNumber', true, 'post', data);
-  },
   cmsArticleModifyExtNumberV2: function cmsArticleModifyExtNumberV2(data) {
     return request(CMS_BASE_URL + merchantId + '/cms/news/modifyExtNumber', true, 'post', data);
   },
   newsOwnerUserViewStatistics: function newsOwnerUserViewStatistics(data) {
-    return request('/newsOwnerUserViewStatistics/list', true, 'post', data);
+    return request(CMS_BASE_URL + subDomain + '/newsOwnerUserViewStatistics/list', false, 'post', data);
   },
   cmsPage: function cmsPage(key) {
     return request(COMMON_BASE_URL + subDomain + '/cms/page/info/v2', true, 'get', {
       key: key
     });
   },
-  cmsTags: function cmsTags() {
-    return request('/cms/tags/list', true, 'get', {});
-  },
   cmsTagsV2: function cmsTagsV2(data) {
     return request(CMS_BASE_URL + merchantId + '/newsTag/list', true, 'post', data);
   },
   cmsNewsSignUsers: function cmsNewsSignUsers(data) {
-    return request('/newsSign/signUsers', true, 'post', data);
+    return request(CMS_BASE_URL + subDomain + '/newsSign/signUsers', false, 'post', data);
   },
   cmsNewsSignOnline: function cmsNewsSignOnline(data) {
-    return request('/newsSign/signOnline', true, 'post', data);
+    return request(CMS_BASE_URL + subDomain + '/newsSign/signOnline', false, 'post', data);
   },
   cmsNewsSignOffline: function cmsNewsSignOffline(data) {
-    return request('/newsSign/signOffline', true, 'post', data);
+    return request(CMS_BASE_URL + subDomain + '/newsSign/signOffline', false, 'post', data);
   },
   cmsNewsSignCheck: function cmsNewsSignCheck(token, newsId) {
-    return request('/newsSign/check', true, 'get', {
+    return request(CMS_BASE_URL + subDomain + '/newsSign/check', false, 'get', {
       token: token,
       newsId: newsId
     });
@@ -1602,24 +1443,6 @@ module.exports = {
   },
   invoiceDetail: function invoiceDetail(token, id) {
     return request(COMMON_BASE_URL + subDomain + '/invoice/info', false, 'get', {
-      token: token,
-      id: id
-    });
-  },
-  depositList: function depositList(data) {
-    return request('/deposit/list', true, 'post', data);
-  },
-  payDeposit: function payDeposit(data) {
-    return request('/deposit/pay', true, 'post', data);
-  },
-  depositInfo: function depositInfo(token, id) {
-    return request('/deposit/info', true, 'get', {
-      token: token,
-      id: id
-    });
-  },
-  depositBackApply: function depositBackApply(token, id) {
-    return request('/deposit/back/apply', true, 'post', {
       token: token,
       id: id
     });
@@ -1715,31 +1538,28 @@ module.exports = {
     });
   },
   userAttendantFavPut: function userAttendantFavPut(token, attendantId) {
-    return request('/userAttendantFav/add', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/userAttendantFav/add', false, 'post', {
       token: token,
       attendantId: attendantId
     });
   },
   userAttendantFavCheck: function userAttendantFavCheck(token, attendantId) {
-    return request('/userAttendantFav/check', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/userAttendantFav/check', false, 'get', {
       token: token,
       attendantId: attendantId
     });
   },
   userAttendantFavList: function userAttendantFavList(data) {
-    return request('/userAttendantFav/list', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/userAttendantFav/list', false, 'post', data);
   },
   userAttendantFavDelete: function userAttendantFavDelete(token, attendantId) {
-    return request('/userAttendantFav/delete', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/userAttendantFav/delete', false, 'post', {
       token: token,
       attendantId: attendantId
     });
   },
   addComment: function addComment(data) {
     return request(COMMON_BASE_URL + subDomain + '/comment/add', false, 'post', data);
-  },
-  commentList: function commentList(data) {
-    return request('/comment/list', true, 'post', data);
   },
   commentListV2: function commentListV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/comment/list/v2', false, 'post', data);
@@ -1767,7 +1587,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/user/username/modifyPassword', false, 'post', data);
   },
   anonymousUserInfo: function anonymousUserInfo(id) {
-    return request('/user/anonymous/info', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/anonymous/info', false, 'get', {
       id: id
     });
   },
@@ -1811,35 +1631,6 @@ module.exports = {
   luckyInfoJoinLogs: function luckyInfoJoinLogs(data) {
     return request(COMMON_BASE_URL + subDomain + '/luckyInfo/join/logs', false, 'post', data);
   },
-  jsonList: function jsonList(data) {
-    return request('/json/list', true, 'post', data);
-  },
-  jsonListV2: function jsonListV2(data) {
-    return request('/json/list/v2', true, 'post', data);
-  },
-  jsonSet: function jsonSet(data) {
-    return request('/json/set', true, 'post', data);
-  },
-  jsonDelete: function jsonDelete(token, id) {
-    return request('/json/delete', true, 'post', {
-      token: token,
-      id: id
-    });
-  },
-  jsonTop: function jsonTop(token, id, isTop) {
-    return request('/json/top', true, 'post', {
-      token: token,
-      id: id,
-      isTop: isTop
-    });
-  },
-  jsonHighlight: function jsonHighlight(token, id, isHighlight) {
-    return request('/json/highlight', true, 'post', {
-      token: token,
-      id: id,
-      isHighlight: isHighlight
-    });
-  },
   jsonListV3: function jsonListV3(data) {
     return request(COMMON_BASE_URL + subDomain + '/json/list', true, 'post', data);
   },
@@ -1868,19 +1659,13 @@ module.exports = {
       code: code
     });
   },
-  shortUrl: function shortUrl() {
-    var url = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-    return request('/common/short-url/shorten', false, 'post', {
-      url: url
-    });
-  },
   shortUrlV2: function shortUrlV2(content) {
-    return request('/common/short-url/shorten/v2', false, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/common/short-url/shorten/v2', false, 'post', {
       content: content
     });
   },
   shortUrlExpand: function shortUrlExpand(suffix) {
-    return request('/common/short-url/expand', false, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/common/short-url/expand', false, 'post', {
       suffix: suffix
     });
   },
@@ -1916,39 +1701,16 @@ module.exports = {
     });
   },
   mapDistance: function mapDistance(lat1, lng1, lat2, lng2) {
-    return request('/common/map/distance', false, 'get', {
-      lat1: lat1,
-      lng1: lng1,
-      lat2: lat2,
-      lng2: lng2
-    });
-  },
-  mapDistanceNavigation: function mapDistanceNavigation(key, mode, from, to) {
-    return request('/common/map/qq/distance', false, 'post', {
-      key: key,
-      mode: mode,
-      from: from,
-      to: to
-    });
-  },
-  mapQQAddress: function mapQQAddress() {
-    var location = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-    var coord_type = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '5';
-    return request('/common/map/qq/address', false, 'get', {
-      location: location,
-      coord_type: coord_type
-    });
-  },
-  mapQQAddressV2: function mapQQAddressV2(key, location) {
-    var coord_type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '5';
-    return request('/common/map/qq/address', false, 'get', {
-      key: key,
-      location: location,
-      coord_type: coord_type
-    });
-  },
-  mapQQSearch: function mapQQSearch(data) {
-    return request('/common/map/qq/search', false, 'post', data);
+    var dis = 0;
+    var radLat1 = toRadians(lat1);
+    var radLat2 = toRadians(lat2);
+    var deltaLat = radLat1 - radLat2;
+    var deltaLng = toRadians(lng1) - toRadians(lng2);
+    var dis = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin(deltaLat / 2), 2) + Math.cos(radLat1) * Math.cos(radLat2) * Math.pow(Math.sin(deltaLng / 2), 2)));
+    return dis * 6378137;
+    function toRadians(d) {
+      return d * Math.PI / 180;
+    }
   },
   mapQQSearchV2: function mapQQSearchV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/map/qq/search', false, 'post', data);
@@ -1967,24 +1729,6 @@ module.exports = {
   },
   mapAddressToGps: function mapAddressToGps(data) {
     return request(COMMON_BASE_URL + subDomain + '/map/addressToGps', false, 'post', data);
-  },
-  virtualTraderList: function virtualTraderList(data) {
-    return request('/virtualTrader/list', true, 'post', data);
-  },
-  virtualTraderDetail: function virtualTraderDetail(token, id) {
-    return request('/virtualTrader/info', true, 'get', {
-      token: token,
-      id: id
-    });
-  },
-  virtualTraderBuy: function virtualTraderBuy(token, id) {
-    return request('/virtualTrader/buy', true, 'post', {
-      token: token,
-      id: id
-    });
-  },
-  virtualTraderMyBuyLogs: function virtualTraderMyBuyLogs(data) {
-    return request('/virtualTrader/buy/logs', true, 'post', data);
   },
   virtualTraderListV2: function virtualTraderListV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/virtualTrader/list', false, 'post', data);
@@ -2312,9 +2056,6 @@ module.exports = {
       newsId: newsId
     });
   },
-  cmsArticleFavList: function cmsArticleFavList(data) {
-    return request('/cms/news/fav/list', true, 'post', data);
-  },
   cmsArticleFavListV2: function cmsArticleFavListV2(data) {
     return request(CMS_BASE_URL + subDomain + '/cms/news/fav/list/v2', false, 'post', data);
   },
@@ -2486,31 +2227,8 @@ module.exports = {
       year: year
     });
   },
-  bonusLog: function bonusLog(data) {
-    return request('/bonusLog/list', true, 'post', data);
-  },
   bonusLogV2: function bonusLogV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/bonusLog/list', false, 'post', data);
-  },
-  mtjAsset: function mtjAsset(token) {
-    return request('/mtj/asset', true, 'get', {
-      token: token
-    });
-  },
-  mtjSetting: function mtjSetting() {
-    return request('/mtj/setting', true, 'get');
-  },
-  mtjLogs: function mtjLogs(data) {
-    return request('/mtj/logs', true, 'post', data);
-  },
-  mtjStatistics: function mtjStatistics() {
-    return request('/site/statistics/mjt', true, 'get');
-  },
-  mtjTransfer: function mtjTransfer(data) {
-    return request('/mtj/transfer', true, 'post', data);
-  },
-  mtjTransferLogs: function mtjTransferLogs(data) {
-    return request('/mtj/transfer/logs', true, 'post', data);
   },
   mtjAssetV2: function mtjAssetV2(token) {
     return request(COMMON_BASE_URL + subDomain + '/mtj/asset', true, 'get', {
@@ -2580,24 +2298,24 @@ module.exports = {
     });
   },
   cyTableToken: function cyTableToken(tableId, key) {
-    return request('/cyTable/token', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/token', false, 'post', {
       id: tableId,
       k: key
     });
   },
   cyTableAddOrder: function cyTableAddOrder(data) {
-    return request('/cyTable/add-order', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/add-order', false, 'post', data);
   },
   cyTablePayOrder: function cyTablePayOrder(data) {
-    return request('/cyTable/pay-order', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/pay-order', false, 'post', data);
   },
   cyTableInfo: function cyTableInfo(id) {
-    return request('/cyTable/info', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/info', false, 'get', {
       id: id
     });
   },
   cyTableList: function cyTableList(data) {
-    return request('/cyTable/list', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/cyTable/list', false, 'post', data);
   },
   goodsTimesSchedule: function goodsTimesSchedule() {
     var goodsId = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
@@ -2635,34 +2353,34 @@ module.exports = {
     });
   },
   wxappServiceLogin: function wxappServiceLogin(data) {
-    return request('/user/wxappService/login', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/login', false, 'post', data);
   },
   wxappServiceLoginWxaMobile: function wxappServiceLoginWxaMobile(data) {
-    return request('/user/wxappService/login/mobile', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/login/mobile', false, 'post', data);
   },
   wxappServiceRegisterComplex: function wxappServiceRegisterComplex(data) {
-    return request('/user/wxappService/register/complex', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/register/complex', false, 'post', data);
   },
   wxappServiceRegisterSimple: function wxappServiceRegisterSimple(data) {
-    return request('/user/wxappService/register/simple', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/register/simple', false, 'post', data);
   },
   wxappServiceAuthorize: function wxappServiceAuthorize(data) {
-    return request('/user/wxappService/authorize', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/authorize', false, 'post', data);
   },
   wxappServiceBindMobile: function wxappServiceBindMobile(data) {
-    return request('/user/wxappService/bindMobile', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/bindMobile', false, 'post', data);
   },
   wxappServiceBindMobileV2: function wxappServiceBindMobileV2(data) {
-    return request('/user/wxappService/bindMobile/v2', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/bindMobile/v2', false, 'post', data);
   },
   wxappServiceBindOpenid: function wxappServiceBindOpenid(data) {
-    return request('/user/wxappService/bindOpenid', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/bindOpenid', false, 'post', data);
   },
   wxappServiceEncryptedData: function wxappServiceEncryptedData(data) {
-    return request('/user/wxappService/decode/encryptedData', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/user/wxappService/decode/encryptedData', false, 'post', data);
   },
   trtcUserSig: function trtcUserSig(token) {
-    return request('/trtc/userSig', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/trtc/userSig', false, 'get', {
       token: token
     });
   },
@@ -2705,20 +2423,6 @@ module.exports = {
   momentsdetail: function momentsdetail(id) {
     return request(COMMON_BASE_URL + subDomain + '/moments/detail', false, 'get', {
       id: id
-    });
-  },
-  goodsVisitLog: function goodsVisitLog(data) {
-    return request('/goods/visitLog', true, 'post', data);
-  },
-  goodsVisitLogAdd: function goodsVisitLogAdd(data) {
-    return request('/goods/visitLog/add', true, 'post', data);
-  },
-  goodsVisitLogDelete: function goodsVisitLogDelete(data) {
-    return request('/goods/visitLog/delete', true, 'post', data);
-  },
-  goodsVisitLogClear: function goodsVisitLogClear(token) {
-    return request('/goods/visitLog/clear', true, 'post', {
-      token: token
     });
   },
   goodsVisitLogV2: function goodsVisitLogV2(data) {
@@ -2860,29 +2564,17 @@ module.exports = {
     });
   },
   // 京东VOP相关接口
-  jdvopGoodsList: function jdvopGoodsList(data) {
-    return request("/jdvop/".concat(merchantId, "/goods/list"), false, 'post', data);
-  },
   jdvopGoodsListV2: function jdvopGoodsListV2(data) {
     return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/goods/list"), false, 'post', data);
   },
   jdvopGoodsListV3: function jdvopGoodsListV3(data) {
     return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/goods/v2/list"), false, 'post', data);
   },
-  jdvopGoodsCheckCanBuy: function jdvopGoodsCheckCanBuy(data) {
-    return request("/jdvop/".concat(merchantId, "/goods/checkCanBuy"), false, 'post', data);
-  },
   jdvopGoodsCheckCanBuyV2: function jdvopGoodsCheckCanBuyV2(data) {
     return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/goods/checkCanBuy"), false, 'post', data);
   },
   jdvopGoodsCheckCanBuyV3: function jdvopGoodsCheckCanBuyV3(data) {
     return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/goods/v2/getSkusAllSaleState"), false, 'post', data);
-  },
-  jdvopGoodsDetail: function jdvopGoodsDetail(goodsId) {
-    return request("/jdvop/".concat(merchantId, "/goods/detail"), false, 'get', {
-      skuId: goodsId,
-      queryExts: 'wxintroduction'
-    });
   },
   jdvopGoodsDetailV2: function jdvopGoodsDetailV2(goodsId) {
     return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/goods/detail"), false, 'get', {
@@ -2909,35 +2601,35 @@ module.exports = {
     });
   },
   jdvopCartInfo: function jdvopCartInfo(token) {
-    return request("/jdvop/".concat(merchantId, "/shopping-cart/info"), false, 'get', {
+    return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/shopping-cart/info"), false, 'get', {
       token: token
     });
   },
   jdvopCartAdd: function jdvopCartAdd(data) {
-    return request("/jdvop/".concat(merchantId, "/shopping-cart/add"), false, 'post', data);
+    return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/shopping-cart/add"), false, 'post', data);
   },
   jdvopCartModifyNumber: function jdvopCartModifyNumber(token, key, number) {
-    return request("/jdvop/".concat(merchantId, "/shopping-cart/modifyNumber"), false, 'post', {
+    return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/shopping-cart/modifyNumber"), false, 'post', {
       token: token,
       key: key,
       number: number
     });
   },
   jdvopCartSelect: function jdvopCartSelect(token, key, selected) {
-    return request("/jdvop/".concat(merchantId, "/shopping-cart/select"), false, 'post', {
+    return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/shopping-cart/select"), false, 'post', {
       token: token,
       key: key,
       selected: selected
     });
   },
   jdvopCartRemove: function jdvopCartRemove(token, key) {
-    return request("/jdvop/".concat(merchantId, "/shopping-cart/remove"), false, 'post', {
+    return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/shopping-cart/remove"), false, 'post', {
       token: token,
       key: key
     });
   },
   jdvopCartEmpty: function jdvopCartEmpty(token) {
-    return request("/jdvop/".concat(merchantId, "/shopping-cart/empty"), false, 'post', {
+    return request("https://jdvop.apifm.com/jdvop/".concat(merchantId, "/shopping-cart/empty"), false, 'post', {
       token: token
     });
   },
@@ -2982,16 +2674,6 @@ module.exports = {
   jdvopCategory46: function jdvopCategory46(pid) {
     return request("https://jdvop.apifm.com/jdvop/46/category/list", false, 'get', {
       pid: pid
-    });
-  },
-  // 商家从区管进货
-  jdvopJinhuoGoods: function jdvopJinhuoGoods(data) {
-    return request('/vop/goods/list', true, 'post', data);
-  },
-  jdvopJinhuoGoodsDetail: function jdvopJinhuoGoodsDetail(token, skuId) {
-    return request('/vop/goods/detail', true, 'get', {
-      token: token,
-      skuId: skuId
     });
   },
   // cps
@@ -3163,57 +2845,6 @@ module.exports = {
       smsCode: smsCode
     });
   },
-  // 其他
-  bengenSaleTongjiList: function bengenSaleTongjiList(data) {
-    return request('/bengenSaleTongji/list', true, 'post', data);
-  },
-  bengenSaleTongjiRank: function bengenSaleTongjiRank(data) {
-    return request('/bengenSaleTongji/rank', true, 'get', data);
-  },
-  // 购买课程
-  courseInfoList: function courseInfoList(data) {
-    return request('/courseInfo/list', true, 'post', data);
-  },
-  courseInfo: function courseInfo(id) {
-    return request('/courseInfo/info', true, 'get', {
-      id: id
-    });
-  },
-  courseBuyLogPublic: function courseBuyLogPublic(data) {
-    return request('/courseBuyLog/public', true, 'post', data);
-  },
-  courseBuyLogMy: function courseBuyLogMy(data) {
-    return request('/courseBuyLog/my', true, 'post', data);
-  },
-  courseInfoBuy: function courseInfoBuy(data) {
-    return request('/courseBuyLog/buy', true, 'post', data);
-  },
-  courseInfoBuyLogPay: function courseInfoBuyLogPay(token, orderId) {
-    return request('/courseBuyLog/pay', true, 'post', {
-      token: token,
-      orderId: orderId
-    });
-  },
-  courseInfoBuyLogDetail: function courseInfoBuyLogDetail(token, id) {
-    var hxNumber = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
-    return request('/courseBuyLog/detail', true, 'get', {
-      token: token,
-      id: id,
-      hxNumber: hxNumber
-    });
-  },
-  courseInfoBuyLogClose: function courseInfoBuyLogClose(token, orderId) {
-    return request('/courseBuyLog/close', true, 'post', {
-      token: token,
-      orderId: orderId
-    });
-  },
-  courseInfoBuyLogDelete: function courseInfoBuyLogDelete(token, orderId) {
-    return request('/courseBuyLog/del', true, 'post', {
-      token: token,
-      orderId: orderId
-    });
-  },
   courseInfoListV2: function courseInfoListV2(data) {
     return request(COMMON_BASE_URL + subDomain + '/courseInfo/list', false, 'post', data);
   },
@@ -3293,21 +2924,24 @@ module.exports = {
   },
   // stripe
   stripeAddCard: function stripeAddCard(data) {
-    return request('/pay/stripe/addCard', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/addCard', false, 'post', data);
   },
   stripeCardList: function stripeCardList(token) {
-    return request('/pay/stripe/cardList', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/cardList', false, 'get', {
       token: token
     });
   },
   stripeDelCard: function stripeDelCard(token, cardId) {
-    return request('/pay/stripe/deleteCard', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/deleteCard', false, 'post', {
       token: token,
       cardId: cardId
     });
   },
   stripeCharge: function stripeCharge(data) {
-    return request('/pay/stripe/charge', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/charge', false, 'post', data);
+  },
+  stripeWebPay: function stripeWebPay(data) {
+    return request(COMMON_BASE_URL + subDomain + '/pay/stripe/pay', false, 'post', data);
   },
   // ocr
   ocrBusinessLicense: function ocrBusinessLicense(imageUrl) {
@@ -3436,17 +3070,6 @@ module.exports = {
       encryptedData: encryptedData
     });
   },
-  tempDataSet: function tempDataSet(key, content) {
-    return request('/tempData/set', true, 'post', {
-      key: key,
-      content: content
-    });
-  },
-  tempDataGet: function tempDataGet(key) {
-    return request('/tempData/get', true, 'get', {
-      key: key
-    });
-  },
   tempDataSetV2: function tempDataSetV2(key, content) {
     return request(COMMON_BASE_URL + merchantId + '/tempData/set', false, 'post', {
       key: key,
@@ -3558,22 +3181,6 @@ module.exports = {
   },
   organizePanDelete: function organizePanDelete(data) {
     return request(CMS_BASE_URL + subDomain + '/organizePan/del', true, 'post', data);
-  },
-  newsExtFieldList: function newsExtFieldList(token, organizeId, newsId) {
-    return request('/newsExtField/extFields', true, 'get', {
-      token: token,
-      organizeId: organizeId,
-      newsId: newsId
-    });
-  },
-  newsExtFieldDynamic: function newsExtFieldDynamic(token, newsId) {
-    return request('/newsExtField/dynamic', true, 'get', {
-      token: token,
-      newsId: newsId
-    });
-  },
-  newsExtFieldSet: function newsExtFieldSet(data) {
-    return request('/newsExtField/setField', true, 'post', data);
   },
   newsExtFieldInit: function newsExtFieldInit(data) {
     return request(CMS_BASE_URL + subDomain + '/newsExtField/initFields', true, 'post', data);
@@ -3731,7 +3338,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/communityOrder/fahuo', false, 'post', data);
   },
   wxmpOpenid: function wxmpOpenid(code) {
-    return request('/user/wxmp/openid', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/wxmp/openid', false, 'get', {
       code: code
     });
   },
@@ -3843,19 +3450,19 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/wxTemplateNumber/subscribe', false, 'post', data);
   },
   errandsTaskPublish: function errandsTaskPublish(data) {
-    return request('/errandsTask/publish', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/publish', false, 'post', data);
   },
   errandsTaskPay: function errandsTaskPay(data) {
-    return request('/errandsTask/pay', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/pay', false, 'post', data);
   },
   errandsTaskAccept: function errandsTaskAccept(data) {
-    return request('/errandsTask/accept', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/accept', false, 'post', data);
   },
   errandsTaskFinish: function errandsTaskFinish(data) {
-    return request('/errandsTask/finish', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/finish', false, 'post', data);
   },
   errandsTaskSuccess: function errandsTaskSuccess(data) {
-    return request('/errandsTask/success', true, 'post', data);
+    return request(COMMON_BASE_URL + subDomain + '/errandsTask/success', false, 'post', data);
   },
   activityVoteInfoList: function activityVoteInfoList(data) {
     return request(COMMON_BASE_URL + subDomain + '/activityVoteInfo/list', false, 'post', data);
@@ -3895,7 +3502,7 @@ module.exports = {
   },
   stringsToPlainText: function stringsToPlainText(content) {
     var len = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
-    return request('/common/strings/plainText', true, 'post', {
+    return request(COMMON_BASE_URL + subDomain + '/common/strings/plainText', false, 'post', {
       content: content,
       len: len
     });
@@ -4358,7 +3965,10 @@ module.exports = {
   },
   neonBlockRushWeeklyLeaderboard: function neonBlockRushWeeklyLeaderboard(data) {
     return request(COMMON_BASE_URL + subDomain + '/neonBlockRush/weeklyLeaderboard', false, 'post', data);
-  }
+  },
+  knowledgeSearch: (kbId, apiKey, content) => {
+    return request(COMMON_BASE_URL + subDomain + '/' + kbId + '/knowledge/search', false, 'post', { apiKey, content })
+  },
 };
 
 /***/ }

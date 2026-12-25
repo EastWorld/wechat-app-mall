@@ -1,0 +1,257 @@
+page {
+  height: 100%;
+  background: #f4f5f9;
+}
+
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* 顶部信息栏 */
+.hero {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx 36rpx;
+  background: linear-gradient(135deg, #141a2e 0%, #2b3458 100%);
+  border-radius: 0 0 40rpx 40rpx;
+  box-shadow: 0 12rpx 32rpx rgba(20, 26, 46, 0.18);
+}
+
+.hero-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 88rpx;
+  margin-right: 24rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f6e2b8 0%, #c9a063 100%);
+}
+
+.hero-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+
+.hero-sub {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #e8c891;
+}
+
+.online-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background: #4cd964;
+}
+
+/* 聊天区域 */
+.chat-body {
+  flex: 1;
+  height: 0;
+}
+
+.chat-list {
+  padding: 32rpx 24rpx 0;
+}
+
+.chat-bottom {
+  height: 8rpx;
+}
+
+.welcome {
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  background: #fff;
+  border-radius: 28rpx;
+  box-shadow: 0 8rpx 32rpx rgba(20, 26, 46, 0.06);
+}
+
+.welcome-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #141a2e;
+}
+
+.welcome-desc {
+  margin: 12rpx 0 20rpx;
+  font-size: 24rpx;
+  color: #8a8fa0;
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 24rpx;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #333a52;
+  background: #f7f8fb;
+  border-radius: 16rpx;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 32rpx;
+}
+
+.message.user {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: #141a2e;
+}
+
+.user .avatar {
+  background: #c9a063;
+}
+
+.bubble {
+  max-width: 520rpx;
+  margin: 0 18rpx;
+  padding: 22rpx 26rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #222738;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: #fff;
+  border-radius: 8rpx 28rpx 28rpx 28rpx;
+  box-shadow: 0 6rpx 24rpx rgba(20, 26, 46, 0.06);
+}
+
+.user .bubble {
+  color: #fff;
+  background: linear-gradient(135deg, #2b3458 0%, #141a2e 100%);
+  border-radius: 28rpx 8rpx 28rpx 28rpx;
+}
+
+/* 回复中动画 */
+.typing {
+  display: flex;
+  align-items: center;
+  height: 48rpx;
+}
+
+.typing-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin: 0 6rpx;
+  border-radius: 50%;
+  background: #c9a063;
+  animation: typing 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-8rpx);
+  }
+}
+
+/* 底部操作区 */
+.footer {
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -8rpx 32rpx rgba(20, 26, 46, 0.06);
+}
+
+.footer.keyboard-open {
+  padding-bottom: 16rpx;
+}
+
+.tools {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.tools .tool {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-height: 0;
+  margin: 0 16rpx 0 0;
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+  font-weight: normal;
+  line-height: 32rpx;
+  color: #141a2e;
+  background: #fbf6ec;
+  border: 1rpx solid #ead7b0;
+  border-radius: 40rpx;
+}
+
+.tool::after {
+  border: none;
+}
+
+.tool text {
+  margin-left: 8rpx;
+}
+
+.tool-hover {
+  opacity: 0.7;
+}
+
+.input-bar {
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  height: 76rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  background: #f4f5f9;
+  border-radius: 38rpx;
+}
+
+.send {
+  margin-left: 16rpx;
+  width: 128rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #a5a9b8;
+  background: #e9ebf1;
+  border-radius: 38rpx;
+}
+
+.send.active {
+  color: #f6e2b8;
+  background: linear-gradient(135deg, #2b3458 0%, #141a2e 100%);
+}

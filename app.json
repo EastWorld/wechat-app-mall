@@ -82,6 +82,13 @@
   ],
   "subpackages": [
     {
+      "root": "packageKefu",
+      "name": "packageKefu",
+      "pages": [
+        "pages/chat/index"
+      ]
+    },
+    {
       "root": "marketing",
       "name": "marketing",
       "pages": [

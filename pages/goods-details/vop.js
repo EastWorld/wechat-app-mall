@@ -1,4 +1,5 @@
 const WXAPI = require('apifm-wxapi')
+const KEFU = require('../../utils/kefu')
 const TOOLS = require('../../utils/tools.js')
 const AUTH = require('../../utils/auth')
 const CONFIG = require('../../config.js')
@@ -77,7 +78,6 @@ Page({
     this.setData({
       goodsDetailSkuShowType,
       curuid: wx.getStorageSync('uid'),
-      customerServiceType: CONFIG.customerServiceType
     })
     this.getGoodsDetailAndKanjieInfo(this.data.goodsId)
     this.skuImages(this.data.goodsId)
@@ -853,17 +853,10 @@ Page({
     })
   },
   customerService() {
-    wx.openCustomerServiceChat({
-      extInfo: {url: wx.getStorageSync('customerServiceChatUrl')},
-      corpId: wx.getStorageSync('customerServiceChatCorpId'),
-      showMessageCard: true,
-      sendMessageTitle: this.data.price.skuName,
-      sendMessagePath: '/pages/goods-details/vop?id='+ this.data.goodsId +'&goodsId=' + this.data.goodsId2,
-      sendMessageImg: this.data.imageDomain + this.data.price.pic,
-      success: res => {},
-      fail: err => {
-        console.error(err)
-      }
+    KEFU.open({
+      title: this.data.price.skuName,
+      img: this.data.imageDomain + this.data.price.pic,
+      path: '/pages/goods-details/vop?id=' + this.data.goodsId + '&goodsId=' + this.data.goodsId2
     })
   },
 })

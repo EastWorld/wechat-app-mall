@@ -1,4 +1,5 @@
 const WXAPI = require('apifm-wxapi')
+const KEFU = require('../../utils/kefu')
 const TOOLS = require('../../utils/tools.js')
 const AUTH = require('../../utils/auth')
 const CONFIG = require('../../config.js')
@@ -77,7 +78,6 @@ Page({
     this.setData({
       goodsDetailSkuShowType,
       curuid: wx.getStorageSync('uid'),
-      customerServiceType: CONFIG.customerServiceType
     })
     this.readConfigVal()
     this.getGoodsDetailAndKanjieInfo(this.data.goodsId)
@@ -1220,17 +1220,10 @@ Page({
     })
   },
   customerService() {
-    wx.openCustomerServiceChat({
-      extInfo: {url: wx.getStorageSync('customerServiceChatUrl')},
-      corpId: wx.getStorageSync('customerServiceChatCorpId'),
-      showMessageCard: true,
-      sendMessageTitle: this.data.goodsDetail.basicInfo.name,
-      sendMessagePath: '/pages/goods-details/index?id=' + this.data.goodsDetail.basicInfo.id,
-      sendMessageImg: this.data.goodsDetail.basicInfo.pic,
-      success: res => {},
-      fail: err => {
-        console.error(err)
-      }
+    KEFU.open({
+      title: this.data.goodsDetail.basicInfo.name,
+      img: this.data.goodsDetail.basicInfo.pic,
+      path: '/pages/goods-details/index?id=' + this.data.goodsDetail.basicInfo.id
     })
   },
 })

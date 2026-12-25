@@ -1,10 +1,10 @@
 const WXAPI = require('apifm-wxapi')
+const KEFU = require('../../utils/kefu')
 const CONFIG = require('../../config.js')
 
 Page({
   data: {
     page: 1,
-    customerServiceType: CONFIG.customerServiceType,
     tabIndex: 0,
     statusType: [
       {
@@ -57,6 +57,35 @@ Page({
             }
           })
         }
+      }
+    })
+  },
+  deleteOrderTap: function(e) {
+    const that = this;
+    const orderId = e.currentTarget.dataset.id;
+    wx.showModal({
+      title: '确定要删除该订单吗？',
+      content: '删除后将无法恢复',
+      confirmColor: '#E4393C',
+      success: function(res) {
+        if (!res.confirm) {
+          return
+        }
+        wx.showLoading({ title: '' })
+        WXAPI.orderDelete(wx.getStorageSync('token'), orderId).then(function(res) {
+          wx.hideLoading()
+          if (res.code == 0) {
+            wx.showToast({ title: '删除成功', icon: 'success' })
+            that.data.page = 1
+            that.orderList()
+            that.getOrderStatistics()
+          } else {
+            wx.showToast({ title: res.msg || '删除失败', icon: 'none' })
+          }
+        }).catch(function() {
+          wx.hideLoading()
+          wx.showToast({ title: '操作失败，请重试', icon: 'none' })
+        })
       }
     })
   },
@@ -328,16 +357,7 @@ Page({
     })
   },
   customerService() {
-    wx.openCustomerServiceChat({
-      extInfo: { url: wx.getStorageSync('customerServiceChatUrl') },
-      corpId: wx.getStorageSync('customerServiceChatCorpId'),
-      showMessageCard: true,
-      success(res) {},
-      fail(err) {
-        console.error('企业微信客服打开失败', err)
-        wx.showToast({ title: '客服暂不可用', icon: 'none' })
-      }
-    })
+    KEFU.open()
   },
   async rebuyOrder(e) {
     const orderId = e.currentTarget.dataset.id

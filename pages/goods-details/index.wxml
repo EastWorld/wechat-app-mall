@@ -334,10 +334,7 @@
 
   <!-- 底部操作栏（正常在售） -->
   <van-goods-action wx:if="{{!curGoodsKanjia && goodsDetail.basicInfo.stores > 0}}">
-    <van-goods-action-icon wx:if="{{ customerServiceType == 'QW' }}" icon="chat-o" text="客服" bind:click="customerService" />
-    <van-goods-action-icon wx:else icon="chat-o" text="客服" open-type="contact"
-      send-message-title="{{goodsDetail.basicInfo.name}}" send-message-img="{{goodsDetail.basicInfo.pic}}"
-      send-message-path="/pages/goods-details/index?id={{goodsDetail.basicInfo.id}}" show-message-card="{{ true }}" />
+    <van-goods-action-icon icon="chat-o" text="客服" bind:click="customerService" />
     <van-goods-action-icon icon="cart-o" text="购物车" bind:click="goShopCar" info="{{ shopNum ? shopNum : '' }}" />
     <van-goods-action-icon icon="{{faved?'like':'like-o'}}" color="{{faved?'#E4393C':''}}" text="收藏" bind:click="addFav" />
     <van-goods-action-button wx:if="{{!goodsDetail.basicInfo.pingtuan}}" text="加入购物车" type="warning"
@@ -351,10 +348,7 @@
 
   <!-- 底部操作栏（缺货状态）：保留左侧图标，右侧替换为订阅按钮 -->
   <van-goods-action wx:if="{{!curGoodsKanjia && goodsDetail.basicInfo && goodsDetail.basicInfo.stores <= 0}}">
-    <van-goods-action-icon wx:if="{{ customerServiceType == 'QW' }}" icon="chat-o" text="客服" bind:click="customerService" />
-    <van-goods-action-icon wx:else icon="chat-o" text="客服" open-type="contact"
-      send-message-title="{{goodsDetail.basicInfo.name}}" send-message-img="{{goodsDetail.basicInfo.pic}}"
-      send-message-path="/pages/goods-details/index?id={{goodsDetail.basicInfo.id}}" show-message-card="{{ true }}" />
+    <van-goods-action-icon icon="chat-o" text="客服" bind:click="customerService" />
     <van-goods-action-icon icon="cart-o" text="购物车" bind:click="goShopCar" info="{{ shopNum ? shopNum : '' }}" />
     <van-goods-action-icon icon="{{faved?'like':'like-o'}}" color="{{faved?'#E4393C':''}}" text="收藏" bind:click="addFav" />
     <van-goods-action-button text="缺货，订阅到货通知 🔔" color="#ff9800" bind:click="subscribeOutOfStock" />

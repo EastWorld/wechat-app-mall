@@ -1,4 +1,5 @@
 const WXAPI = require('apifm-wxapi')
+const KEFU = require('../../utils/kefu')
 const TOOLS = require('../../utils/tools.js')
 const AUTH = require('../../utils/auth')
 const CONFIG = require('../../config.js')
@@ -20,7 +21,6 @@ Page({
     pageSize: 20,
     indexCategories: [], // 分类专区（type == 'index' 的商品分类）
     showBackTop: false,  // 是否显示返回顶部按钮
-    customerServiceType: CONFIG.customerServiceType,
   },
   tabClick(e) {
     // 商品分类点击
@@ -494,17 +494,8 @@ Page({
       duration: 300
     })
   },
-  // 企业微信客服（与商品详情页保持一致）
+  // 跳转智能客服页
   customerService() {
-    wx.openCustomerServiceChat({
-      extInfo: { url: wx.getStorageSync('customerServiceChatUrl') },
-      corpId: wx.getStorageSync('customerServiceChatCorpId'),
-      showMessageCard: true,
-      success(res) {},
-      fail(err) {
-        console.error('企业微信客服打开失败', err)
-        wx.showToast({ title: '客服暂不可用', icon: 'none' })
-      }
-    })
+    KEFU.open()
   },
 })

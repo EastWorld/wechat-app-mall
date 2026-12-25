@@ -363,7 +363,7 @@
       <view class="menu-label">帮助中心</view>
       <text class="arrow">›</text>
     </navigator>
-    <view wx:if="{{ customerServiceType == 'QW' }}" class="menu-item" bind:tap="customerService">
+    <view class="menu-item" bind:tap="customerService">
       <view class="menu-label">联系客服</view>
       <text class="arrow">›</text>
     </view>

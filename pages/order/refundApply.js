@@ -1,4 +1,5 @@
 const WXAPI = require('apifm-wxapi')
+const KEFU = require('../../utils/kefu')
 const CONFIG = require('../../config.js')
 Page({
   data: {
@@ -51,7 +52,6 @@ Page({
     this.setData({
       orderId: e.id,
       amount: e.amount,
-      customerServiceType: CONFIG.customerServiceType,
     })
     this.orderDetail()
   },
@@ -286,14 +286,7 @@ Page({
     })
   },
   customerService() {
-    wx.openCustomerServiceChat({
-      extInfo: {url: wx.getStorageSync('customerServiceChatUrl')},
-      corpId: wx.getStorageSync('customerServiceChatCorpId'),
-      success: res => {},
-      fail: err => {
-        console.error(err)
-      }
-    })
+    KEFU.open()
   },
   // 显示快递信息输入弹窗
   showLogisticsDialog() {

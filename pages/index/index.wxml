@@ -419,16 +419,11 @@ module.exports = {
     <van-icon name="share-o" size="18px" color="rgba(255,255,255,0.9)" />
     <text class="jd-float-btn-text">分享</text>
   </button>
-  <!-- 客服按钮：QW企业微信 -->
-  <view wx:if="{{customerServiceType == 'QW'}}" class="jd-float-btn" bindtap="customerService">
+  <!-- 客服按钮 -->
+  <view class="jd-float-btn" bindtap="customerService">
     <van-icon name="service-o" size="18px" color="rgba(255,255,255,0.9)" />
     <text class="jd-float-btn-text">客服</text>
   </view>
-  <!-- 客服按钮：小程序客服 -->
-  <button wx:else class="jd-float-btn" open-type="contact">
-    <van-icon name="service-o" size="18px" color="rgba(255,255,255,0.9)" />
-    <text class="jd-float-btn-text">客服</text>
-  </button>
   <!-- 返回顶部按钮 -->
   <view wx:if="{{showBackTop}}" class="jd-float-btn" bindtap="scrollToTop">
     <van-icon name="arrow-up" size="18px" color="rgba(255,255,255,0.9)" />

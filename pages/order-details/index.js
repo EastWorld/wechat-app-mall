@@ -1,11 +1,11 @@
 const WXAPI = require('apifm-wxapi')
+const KEFU = require('../../utils/kefu')
 const CONFIG = require('../../config.js')
 
 Page({
     data:{
       orderId:0,
       goodsList:[],
-      customerServiceType: CONFIG.customerServiceType,
       couponDetailExpanded: false,
     },
     onLoad:function(e){
@@ -435,15 +435,6 @@ Page({
       })
     },
     customerService() {
-      wx.openCustomerServiceChat({
-        extInfo: { url: wx.getStorageSync('customerServiceChatUrl') },
-        corpId: wx.getStorageSync('customerServiceChatCorpId'),
-        showMessageCard: true,
-        success(res) {},
-        fail(err) {
-          console.error('企业微信客服打开失败', err)
-          wx.showToast({ title: '客服暂不可用', icon: 'none' })
-        }
-      })
+      KEFU.open()
     },
 })

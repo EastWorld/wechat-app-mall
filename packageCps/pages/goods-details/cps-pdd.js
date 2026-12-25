@@ -1,9 +1,17 @@
 const WXAPI = require('apifm-wxapi')
+const KEFU = require('../../../utils/kefu')
 const AUTH = require('../../../utils/auth')
 const CONFIG = require('../../../config.js')
 import Poster from 'wxa-plugin-canvas/poster/poster'
 
 Page({
+  customerService() {
+    KEFU.open({
+      title: this.data.goodsDetail.basicInfo.name,
+      img: this.data.goodsDetail.basicInfo.pic,
+      path: '/packageCps/pages/goods-details/cps-pdd?id=' + this.data.goodsDetail.basicInfo.id
+    })
+  },
   data: {
     beianPass: 0, // 0 未判断，1 未备案， 2 已备案
   },

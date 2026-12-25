@@ -1,0 +1,65 @@
+<view class="chat-page" style="padding-bottom: {{keyboardHeight}}px;">
+  <view class="hero">
+    <view class="hero-avatar">
+      <van-icon name="service" size="24px" color="#141a2e" />
+    </view>
+    <view class="hero-info">
+      <view class="hero-title">{{mallName}}智能客服</view>
+      <view class="hero-sub"><view class="online-dot"></view>在线 · 随时为您解答</view>
+    </view>
+  </view>
+
+  <scroll-view class="chat-body" scroll-y scroll-with-animation scroll-into-view="{{scrollTarget}}">
+    <view class="chat-list">
+      <view class="welcome">
+        <view class="welcome-title">您好，很高兴为您服务</view>
+        <view class="welcome-desc">请描述您遇到的问题，或点选下面的常见问题</view>
+        <view class="quick-list">
+          <view class="quick-item" wx:for="{{quickQuestions}}" wx:key="*this" data-text="{{item}}" bindtap="onQuickTap">
+            <text>{{item}}</text>
+            <van-icon name="arrow" size="12px" color="#c9a063" />
+          </view>
+        </view>
+      </view>
+
+      <view class="message {{item.role}}" wx:for="{{messages}}" wx:key="id">
+        <view class="avatar">
+          <van-icon name="{{item.role == 'bot' ? 'service' : 'user'}}" size="18px" color="{{item.role == 'bot' ? '#e8c891' : '#fff'}}" />
+        </view>
+        <view class="bubble">
+          <view wx:if="{{item.loading}}" class="typing">
+            <view class="typing-dot"></view>
+            <view class="typing-dot"></view>
+            <view class="typing-dot"></view>
+          </view>
+          <text wx:else user-select data-text="{{item.text}}" bindlongpress="copyMessage">{{item.text}}</text>
+        </view>
+      </view>
+      <view id="chat-bottom" class="chat-bottom"></view>
+    </view>
+  </scroll-view>
+
+  <view class="footer {{keyboardHeight ? 'keyboard-open' : ''}}">
+    <view class="tools">
+      <view wx:if="{{customerServiceType == 'QW'}}" class="tool" bindtap="humanService">
+        <van-icon name="service-o" size="16px" color="#141a2e" />
+        <text>人工客服</text>
+      </view>
+      <button wx:else class="tool" open-type="contact" send-message-title="{{card.title}}" send-message-img="{{card.img}}"
+        send-message-path="{{card.path}}" show-message-card="{{ !!card }}">
+        <van-icon name="service-o" size="16px" color="#141a2e" />
+        <text>人工客服</text>
+      </button>
+      <navigator class="tool" url="/pages/my/feedback" hover-class="tool-hover">
+        <van-icon name="edit" size="16px" color="#141a2e" />
+        <text>给我们留言</text>
+      </navigator>
+    </view>
+    <view class="input-bar">
+      <input class="input" value="{{inputValue}}" placeholder="请输入您的问题" maxlength="500" confirm-type="send"
+        confirm-hold adjust-position="{{false}}" bindinput="onInput" bindconfirm="onSend"
+        bindkeyboardheightchange="onKeyboardHeightChange" />
+      <view class="send {{inputValue && !sending ? 'active' : ''}}" bindtap="onSend">发送</view>
+    </view>
+  </view>
+</view>

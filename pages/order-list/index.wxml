@@ -125,6 +125,7 @@
           <view wx:if="{{ item.status == 0 && sphpay_open == '1' }}" class="action-btn btn-primary" catch:tap="wxSphGetpaymentparams" data-id="{{item.id}}" data-money="{{item.amountReal}}" data-score="{{item.score}}">视频号支付</view>
           <view class="action-btn btn-default" hidden="{{(item.status==0 || item.status==-1) ? true : false}}" catch:tap="refundApply" data-id="{{item.id}}" data-amount='{{item.amountReal}}'>退换货</view>
           <view class="action-btn btn-rebuy" catch:tap="rebuyOrder" data-id="{{item.id}}">一键复购</view>
+          <view wx:if="{{item.status == -1 || item.status == 4}}" class="action-btn btn-delete" catch:tap="deleteOrderTap" data-id="{{item.id}}">删除</view>
         </view>
       </view>
 
@@ -136,6 +137,7 @@
           <view wx:if="{{ item.status == 0 && sphpay_open == '1' }}" class="action-btn btn-primary" catch:tap="wxSphGetpaymentparams" data-id="{{item.id}}" data-money="{{item.amountReal}}" data-score="{{item.score}}">视频号支付</view>
           <view class="action-btn btn-default" hidden="{{(item.status==0 || item.status==-1) ? true : false}}" catch:tap="refundApply" data-id="{{item.id}}" data-amount='{{item.amountReal}}'>退换货</view>
           <view class="action-btn btn-rebuy" catch:tap="rebuyOrder" data-id="{{item.id}}">一键复购</view>
+          <view wx:if="{{item.status == -1 || item.status == 4}}" class="action-btn btn-delete" catch:tap="deleteOrderTap" data-id="{{item.id}}">删除</view>
         </view>
       </view>
     </view>
@@ -154,7 +156,7 @@
 />
 
 <!-- 联系客服悬浮按钮 -->
-<view wx:if="{{customerServiceType == 'QW'}}" class="kf-float-btn" bindtap="customerService">
+<view class="kf-float-btn" bindtap="customerService">
   <view class="kf-float-btn-icon">
     <van-icon name="service-o" size="22px" color="#fff" />
   </view>
@@ -163,12 +165,3 @@
     <text class="kf-float-btn-sub">在线服务</text>
   </view>
 </view>
-<button wx:else class="kf-float-btn" open-type="contact">
-  <view class="kf-float-btn-icon">
-    <van-icon name="service-o" size="22px" color="#fff" />
-  </view>
-  <view class="kf-float-btn-label">
-    <text class="kf-float-btn-title">联系客服</text>
-    <text class="kf-float-btn-sub">在线服务</text>
-  </view>
-</button>

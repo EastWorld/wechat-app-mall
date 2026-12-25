@@ -1,18 +1,92 @@
-.notice {
-  padding: 32rpx;
-  font-size: 26rpx;
+page {
+  background: #f5f6f8;
+}
+.page {
+  padding: 24rpx 24rpx 64rpx;
   color: #333;
+  box-sizing: border-box;
+}
+.header {
+  padding: 40rpx 32rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(255, 126, 95, 0.25);
+}
+.tag {
+  display: inline-block;
+  padding: 4rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.28);
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
 }
 .title {
-  width: 100%;
-  font-weight: bold;
-  border-bottom: 1rpx solid #eaeaea;
-  padding-bottom: 32rpx;
+  margin-top: 20rpx;
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: break-all;
 }
-.text {
-  margin-top: 32rpx;
-  line-height: 64rpx;
+.meta {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  opacity: 0.85;
 }
-.text image {
+.subscribe {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+.subscribe-icon {
+  width: 72rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  font-size: 36rpx;
+  border-radius: 50%;
+  background: #fff3ee;
+}
+.subscribe-text {
+  flex: 1;
+  margin: 0 24rpx;
+  min-width: 0;
+}
+.subscribe-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #222;
+}
+.subscribe-desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #999;
+}
+.subscribe-btn {
+  padding: 10rpx 32rpx;
+  border-radius: 999rpx;
+  background: #ff7e5f;
+  color: #fff;
+  font-size: 24rpx;
+}
+.card {
+  margin-top: 24rpx;
+  padding: 36rpx 32rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #444;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  word-break: break-all;
+}
+.card image,
+.card img {
   max-width: 100%;
+  border-radius: 12rpx;
 }

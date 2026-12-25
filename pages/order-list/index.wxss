@@ -457,3 +457,16 @@
   0%, 100% { transform: translateY(0); }
   50%       { transform: translateY(-6rpx); }
 }
+
+.btn-delete {
+  background: transparent;
+  color: #999999;
+  border: none;
+  font-size: 24rpx;
+  min-width: 0;
+  padding: 14rpx 12rpx;
+}
+
+.btn-delete:active {
+  color: #666666;
+}

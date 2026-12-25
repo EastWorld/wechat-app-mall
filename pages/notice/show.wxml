@@ -1,7 +1,20 @@
-<view class="notice">
-  <view class="title">{{notice.title}}</view>
-  <van-cell title="订阅最新公告、活动提醒，不错过最新优惠信息~" is-link bind:click="subscribe" />
-  <view class="text">
+<view class="page" wx:if="{{notice}}">
+  <view class="header">
+    <view class="tag">公告</view>
+    <view class="title">{{notice.title}}</view>
+    <view class="meta" wx:if="{{notice.dateAdd}}">{{notice.dateAdd}}</view>
+  </view>
+
+  <view class="subscribe" bindtap="subscribe">
+    <view class="subscribe-icon">🔔</view>
+    <view class="subscribe-text">
+      <view class="subscribe-title">订阅消息提醒</view>
+      <view class="subscribe-desc">第一时间获取公告、活动与优惠信息</view>
+    </view>
+    <view class="subscribe-btn">订阅</view>
+  </view>
+
+  <view class="card">
     <mp-html content="{{notice.content}}" />
   </view>
 </view>

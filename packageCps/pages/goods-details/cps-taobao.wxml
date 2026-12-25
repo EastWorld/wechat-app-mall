@@ -117,9 +117,7 @@
       </view>
     </view>
     <van-goods-action wx:if="{{!curGoodsKanjia}}">
-      <van-goods-action-icon icon="chat-o" text="客服" open-type="contact"
-        send-message-title="{{goodsDetail.basicInfo.name}}" send-message-img="{{goodsDetail.basicInfo.pic}}"
-        send-message-path="/packageCps/pages/goods-details/cps-taobao?id={{goodsDetail.basicInfo.id}}" show-message-card="{{ true }}" />
+      <van-goods-action-icon icon="chat-o" text="客服" bind:click="customerService" />
       <van-goods-action-icon icon="{{faved?'like':'like-o'}}" text="收藏" bind:click="addFav" />
       <van-goods-action-button type="warning"text="复制淘口令" bind:click="copyKouling" />
       <van-goods-action-button text="复制链接" bind:click="copyLink" />

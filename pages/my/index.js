@@ -1,4 +1,5 @@
 const WXAPI = require('apifm-wxapi')
+const KEFU = require('../../utils/kefu')
 const AUTH = require('../../utils/auth')
 const TOOLS = require('../../utils/tools.js')
 const CONFIG = require('../../config.js')
@@ -65,7 +66,6 @@ Page({
       show_score_sign: wx.getStorageSync('show_score_sign'),
       fx_type: wx.getStorageSync('fx_type'),
       invoice_open: wx.getStorageSync('invoice_open'),
-      customerServiceType: CONFIG.customerServiceType
     })
   },
   async getUserApiInfo() {
@@ -253,14 +253,7 @@ Page({
     })
   },
   customerService() {
-    wx.openCustomerServiceChat({
-      extInfo: {url: wx.getStorageSync('customerServiceChatUrl')},
-      corpId: wx.getStorageSync('customerServiceChatCorpId'),
-      success: res => {},
-      fail: err => {
-        console.error(err)
-      }
-    })
+    KEFU.open()
   },
   copyUid() {
     wx.setClipboardData({

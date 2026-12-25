@@ -274,12 +274,9 @@
 
     <!-- 底部操作 -->
     <view class="popup-actions">
-      <view wx:if="{{ customerServiceType == 'QW' }}" class="action-service" bind:tap="customerService">
+      <view class="action-service" bind:tap="customerService">
         <text class="service-icon">💬</text>
         <text class="service-text">联系客服</text>
-      </view>
-      <view wx:else style="margin-bottom: 32rpx;">
-        <button class="action-btn" open-type="contact" style="background: #F8F8F8;color: #333;">联系客服</button>
       </view>
       <view class="action-btn-box">
         <button class="action-btn cancel" wx:if="{{curRufund.baseInfo.status == 0}}" bind:tap="refundApplyCancel">撤回申请</button>

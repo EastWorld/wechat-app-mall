@@ -19,7 +19,7 @@
       <view class="goods-info-top-container">
         <view class="goods-profile">
           <view class="p"><text>¥</text> {{price.priceSale}}</view>
-          <view wx:if="{{price.priceJd && price.priceJd > 0}}" class="goods-price"
+          <view wx:if="{{price.priceJd && price.priceJd > price.priceSale}}" class="goods-price"
             style='color:#aaa;text-decoration:line-through;padding: 15rpx 0rpx 0rpx 15rpx;'><text>¥</text>
             {{price.priceJd}}</view>
         </view>
@@ -38,7 +38,7 @@
       <view class="goods-title"><text wx:if="{{info.selfSellType == 1}}" class="self-sell-tag">自营</text>{{price.skuName}}</view>
       <view class="characteristic">{{goodsDetail.basicInfo.characteristic}}</view>
       <view class="vop-meta">
-        <text wx:if="{{price.priceMarket && price.priceMarket > 0}}" class="vop-meta-item">市场价：¥{{price.priceMarket}}</text>
+        <text wx:if="{{ price.priceMarket && price.priceMarket > price.priceSale }}" class="vop-meta-item">市场价：¥{{price.priceMarket}}</text>
       </view>
     </view>
 
@@ -188,7 +188,7 @@
 
 <van-popup show="{{ !hideShopPopup }}" round closeable position="bottom"
   custom-style="padding-top:48rpx;max-height: 80%;" bind:close="closePopupTap">
-  <van-card centered price="{{price.priceSale}}" origin-price="{{ price.priceJd ? price.priceJd : '' }}"
+  <van-card centered price="{{price.priceSale}}" origin-price="{{ price.priceJd && price.priceJd > price.priceSale ? price.priceJd : '' }}"
     title="{{price.skuName}}" thumb="{{ imageDomain }}{{ price.pic }}" />
   <van-cell title="购买数量">
     <view>

@@ -76,7 +76,7 @@ module.exports = {
             <text class="gl-price-symbol">¥</text>
             <text class="gl-price-main">{{item.minPrice}}</text>
           </view>
-          <text wx:if="{{item.originalPrice && item.originalPrice > 0}}" class="originalPrice">¥ {{item.originalPrice}}</text>
+          <text wx:if="{{item.originalPrice && item.originalPrice > item.minPrice}}" class="originalPrice">¥ {{item.originalPrice}}</text>
         </block>
       </view>
       <view wx:if="{{ item.supplyType != 'vop_jd' }}" class="buy-info">
@@ -135,7 +135,7 @@ module.exports = {
             <text class="gl-price-symbol">¥</text>
             <text class="gl-price-main">{{item.minPrice}}</text>
           </view>
-          <text wx:if="{{item.originalPrice && item.originalPrice > 0}}" class="originalPrice">¥ {{item.originalPrice}}</text>
+          <text wx:if="{{item.originalPrice && item.originalPrice > item.minPrice}}" class="originalPrice">¥ {{item.originalPrice}}</text>
         </block>
       </view>
       <view wx:if="{{ item.supplyType != 'vop_jd' }}" class="buy-info">

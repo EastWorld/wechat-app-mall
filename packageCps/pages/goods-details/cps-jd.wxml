@@ -19,7 +19,7 @@
       <view class="goods-info-top-container">
         <view class="goods-profile">
           <view class="p"><text>¥</text> {{goodsDetail.basicInfo.minPrice}}</view>
-          <view wx:if="{{goodsDetail.basicInfo.originalPrice && goodsDetail.basicInfo.originalPrice > 0}}" class="goods-price"
+          <view wx:if="{{goodsDetail.basicInfo.originalPrice && goodsDetail.basicInfo.originalPrice > goodsDetail.basicInfo.minPrice}}" class="goods-price"
             style='color:#aaa;text-decoration:line-through;padding: 15rpx 0rpx 0rpx 15rpx;'><text>¥</text>
             {{goodsDetail.basicInfo.originalPrice}}</view>
         </view>
@@ -144,7 +144,7 @@
 
 <van-popup show="{{ !hideShopPopup }}" round closeable position="bottom"
   custom-style="padding-top:48rpx;max-height: 80%;" bind:close="closePopupTap">
-  <van-card centered price="{{price.priceSale}}" origin-price="{{ price.priceJd ? price.priceJd : '' }}"
+  <van-card centered price="{{price.priceSale}}" origin-price="{{ price.priceJd && price.priceJd > price.priceSale ? price.priceJd : '' }}"
     title="{{price.skuName}}" thumb="{{ imageDomain }}{{ price.pic }}" />
   <van-cell title="购买数量">
     <view>

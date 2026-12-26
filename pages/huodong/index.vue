@@ -102,7 +102,7 @@
 								<text class="price-symbol">¥</text>
 								<text class="price-value">{{ item.minPrice }}</text>
 							</view>
-							<text class="price-origin" v-if="item.originalPrice && item.originalPrice != item.minPrice">¥{{ item.originalPrice }}</text>
+							<text class="price-origin" v-if="item.originalPrice && item.originalPrice > item.minPrice">¥{{ item.originalPrice }}</text>
 						</view>
 					</view>
 				</view>

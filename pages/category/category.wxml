@@ -148,7 +148,7 @@
             <text class="cat-price-symbol">¥</text>
             <text class="cat-price-main">{{item.minPrice}}</text>
           </view>
-          <text wx:if="{{item.originalPrice && item.originalPrice > 0}}" class="cat-price-del">¥{{item.originalPrice}}</text>
+          <text wx:if="{{item.originalPrice && item.originalPrice > item.minPrice}}" class="cat-price-del">¥{{item.originalPrice}}</text>
         </block>
       </view>
       <view wx:if="{{ item.supplyType != 'vop_jd' }}" class="goods-btn" slot="footer">

@@ -141,7 +141,7 @@ module.exports = {
               <block wx:else>
                 <text class="jd-price-symbol">¥</text>
                 <text class="jd-price-num">{{item.minPrice}}</text>
-                <text wx:if="{{item.originalPrice && item.originalPrice > 0}}" class="jd-price-del">¥{{item.originalPrice}}</text>
+                <text wx:if="{{item.originalPrice && item.originalPrice > item.minPrice}}" class="jd-price-del">¥{{item.originalPrice}}</text>
               </block>
             </view>
             <view class="jd-seckill-btn-wrap">
@@ -210,7 +210,7 @@ module.exports = {
                 <text class="jd-price-symbol jd-goods-price-sym">¥</text>
                 <text class="jd-price-num jd-goods-price-num">{{item.minPrice}}</text>
               </view>
-              <text wx:if="{{item.originalPrice && item.originalPrice > 0}}" class="jd-goods-original-price">¥{{item.originalPrice}}</text>
+              <text wx:if="{{item.originalPrice && item.originalPrice > item.minPrice}}" class="jd-goods-original-price">¥{{item.originalPrice}}</text>
             </block>
           </view>
         </view>
@@ -271,7 +271,7 @@ module.exports = {
                   <text class="jd-price-symbol jd-goods-price-sym">¥</text>
                   <text class="jd-price-num jd-goods-price-num">{{item.minPrice}}</text>
                 </view>
-                <text wx:if="{{item.originalPrice && item.originalPrice > 0}}" class="jd-goods-original-price">¥{{item.originalPrice}}</text>
+                <text wx:if="{{item.originalPrice && item.originalPrice > item.minPrice}}" class="jd-goods-original-price">¥{{item.originalPrice}}</text>
               </block>
             </view>
           </view>
@@ -399,7 +399,7 @@ module.exports = {
               <text class="jd-price-symbol jd-goods-price-sym">¥</text>
               <text class="jd-price-num jd-goods-price-num">{{item.minPrice}}</text>
             </view>
-            <text wx:if="{{item.originalPrice && item.originalPrice > 0}}" class="jd-goods-original-price">¥{{item.originalPrice}}</text>
+            <text wx:if="{{item.originalPrice && item.originalPrice > item.minPrice}}" class="jd-goods-original-price">¥{{item.originalPrice}}</text>
           </block>
         </view>
       </view>

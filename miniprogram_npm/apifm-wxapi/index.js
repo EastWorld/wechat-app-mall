@@ -3577,6 +3577,12 @@ module.exports = {
       key: key
     });
   },
+  knowledgeSearch: function knowledgeSearch(kbId, apiKey, content) {
+    return request(COMMON_BASE_URL + subDomain + '/' + kbId + '/knowledge/search', false, 'post', {
+      apiKey: apiKey,
+      content: content
+    });
+  },
   fsmSetting: function fsmSetting() {
     return request(COMMON_BASE_URL + subDomain + '/fsm/setting', false, 'get');
   },
@@ -3965,10 +3971,7 @@ module.exports = {
   },
   neonBlockRushWeeklyLeaderboard: function neonBlockRushWeeklyLeaderboard(data) {
     return request(COMMON_BASE_URL + subDomain + '/neonBlockRush/weeklyLeaderboard', false, 'post', data);
-  },
-  knowledgeSearch: (kbId, apiKey, content) => {
-    return request(COMMON_BASE_URL + subDomain + '/' + kbId + '/knowledge/search', false, 'post', { apiKey, content })
-  },
+  }
 };
 
 /***/ }

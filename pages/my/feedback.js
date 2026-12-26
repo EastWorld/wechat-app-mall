@@ -20,13 +20,13 @@ Page({
   },
   async checkTodayComments() {
     // 判断一天只能留言5次
-    const res = await WXAPI.jsonList({
+    const res = await WXAPI.jsonListV3({
       token: wx.getStorageSync('token'),
       type: 'feedback_times_' + this.data.day
     })
     if (res.code === 0) {
       this.setData({
-        feedbackTimes: res.data[0]
+        feedbackTimes: res.data.result[0]
       })
     }
   },
@@ -96,7 +96,7 @@ Page({
           content: '{}'
         }
       }
-      await WXAPI.jsonSet({
+      await WXAPI.jsonSetV2({
         token: wx.getStorageSync('token'),
         id: feedbackTimes.id,
         type: 'feedback_times_' + this.data.day,

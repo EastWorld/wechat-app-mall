@@ -186,10 +186,10 @@ async function smatrAddress(event) {
   }
 
   //区县查找
-  const resDistricts = await WXAPI.districts()
-  let districtList = resDistricts.data
+  const resDistricts = await WXAPI.districtsV2()
+  let districtList = resDistricts.data.records
   if (smartObj.cityCode) {
-    districtList = resDistricts.data.filter(ele => {
+    districtList = resDistricts.data.records.filter(ele => {
       return ele.pid == smartObj.cityCode
     })
   }

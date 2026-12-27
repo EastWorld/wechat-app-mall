@@ -1,0 +1,97 @@
+.rec {
+  --red: #e4393c;
+  --ink: #1f2330;
+}
+.sym {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+/* ---------- 推荐商品 ---------- */
+.rec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 8rpx 20rpx;
+}
+.rec-title {
+  display: flex;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rec-bar {
+  width: 8rpx;
+  height: 30rpx;
+  margin-right: 14rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #ff6a4d, #e4393c);
+}
+.rec-more {
+  font-size: 24rpx;
+  color: #8a909c;
+}
+.rec-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.rec-card {
+  width: 340rpx;
+  margin-bottom: 20rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 24rpx rgba(31, 35, 48, 0.05);
+}
+.rec-pic {
+  display: block;
+  width: 340rpx;
+  height: 340rpx;
+  background: #eef0f3;
+}
+.rec-info {
+  padding: 16rpx 20rpx 22rpx;
+}
+.rec-name {
+  font-size: 27rpx;
+  line-height: 38rpx;
+  height: 76rpx;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rec-desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9aa0ab;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rec-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 12rpx;
+  color: var(--red);
+}
+.rec-price {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+.rec-score {
+  margin-left: 6rpx;
+  font-size: 22rpx;
+}
+.rec-free {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.rec-ori {
+  margin-left: 10rpx;
+  font-size: 22rpx;
+  color: #b0b5bf;
+  text-decoration: line-through;
+}

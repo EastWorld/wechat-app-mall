@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "搜索"
+  "navigationBarTitleText": "搜索",
+  "usingComponents": {
+    "goods-recommend": "/components/goods-recommend/index"
+  }
 }

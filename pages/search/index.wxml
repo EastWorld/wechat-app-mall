@@ -82,5 +82,9 @@
       <text class="empty-text">暂无搜索记录</text>
       <text class="empty-tip">快去搜索你想要的商品吧~</text>
     </view>
+    <!-- 推荐商品 -->
+    <view class="search-recommend">
+      <goods-recommend />
+    </view>
   </view>
 </view>

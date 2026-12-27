@@ -58,6 +58,9 @@
   padding-bottom: 40rpx;
 }
 
+.search-recommend {
+  margin: 32rpx 24rpx 0;
+}
 /* ==================== 搜索区块 ==================== */
 .search-section {
   margin: 32rpx 24rpx;

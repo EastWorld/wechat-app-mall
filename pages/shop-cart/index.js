@@ -13,29 +13,15 @@ Page({
     selectedNumber: 0, // 已选商品件数
     price: 0, // 已选商品合计金额
     score: 0, // 已选商品合计积分
-    goodsRecommend: [], // 空购物车时展示的首页推荐商品
   },
 
   onLoad() {
     this.itemMap = {} // key => 购物车商品
     this.goodsInfoCache = {} // goodsId => { supplyType, yyId }
-    this.loadRecommend()
   },
 
   onShow() {
     this.shippingCarInfo()
-  },
-
-  // 与首页「爆品推荐」使用同一个接口
-  async loadRecommend() {
-    const res = await WXAPI.goodsv2({
-      recommendStatus: 1
-    })
-    if (res.code == 0) {
-      this.setData({
-        goodsRecommend: res.data.result || []
-      })
-    }
   },
 
   async shippingCarInfo() {
@@ -387,26 +373,6 @@ Page({
     }
   },
 
-  // 点击推荐商品，跳转逻辑与首页一致
-  toRecommendDetail(e) {
-    const id = e.currentTarget.dataset.id
-    const supplytype = e.currentTarget.dataset.supplytype
-    const yyId = e.currentTarget.dataset.yyid
-    let url = `/pages/goods-details/index?id=${id}`
-    if (supplytype == 'cps_jd') {
-      url = `/packageCps/pages/goods-details/cps-jd?id=${id}`
-    } else if (supplytype == 'vop_jd') {
-      url = `/pages/goods-details/vop?id=${yyId}&goodsId=${id}`
-    } else if (supplytype == 'cps_pdd') {
-      url = `/packageCps/pages/goods-details/cps-pdd?id=${id}`
-    } else if (supplytype == 'cps_taobao') {
-      url = `/packageCps/pages/goods-details/cps-taobao?id=${id}`
-    }
-    wx.navigateTo({
-      url
-    })
-  },
-
   toIndexPage() {
     wx.switchTab({
       url: '/pages/index/index'
@@ -417,11 +383,4 @@ Page({
     wx.navigateTo({
       url: '/pages/login/index'
     })
-  },
-
-  moreRecommend() {
-    wx.navigateTo({
-      url: '/pages/goods/list?recommendStatus=1'
-    })
-  }
-})
+  }})

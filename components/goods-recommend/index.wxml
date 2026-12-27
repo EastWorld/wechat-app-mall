@@ -1,0 +1,26 @@
+<view class="rec" wx:if="{{goodsRecommend.length > 0}}">
+  <view class="rec-head">
+    <view class="rec-title"><view class="rec-bar"></view>爆品推荐</view>
+    <view class="rec-more" bindtap="moreRecommend">更多 ></view>
+  </view>
+  <view class="rec-grid">
+    <view class="rec-card" wx:for="{{goodsRecommend}}" wx:key="id" bindtap="toRecommendDetail" data-id="{{item.id}}" data-supplytype="{{item.supplyType}}" data-yyid="{{item.yyId}}">
+      <image class="rec-pic" mode="aspectFill" src="{{item.pic}}" lazy-load />
+      <view class="rec-info">
+        <view class="rec-name">{{item.name}}</view>
+        <view class="rec-desc" wx:if="{{item.characteristic}}">{{item.characteristic}}</view>
+        <view class="rec-price-row">
+          <block wx:if="{{item.minPrice > 0}}">
+            <text class="sym">¥</text><text class="rec-price">{{item.minPrice}}</text>
+            <text class="rec-score" wx:if="{{item.minScore > 0}}">+{{item.minScore}}积分</text>
+          </block>
+          <block wx:elif="{{item.minScore > 0}}">
+            <text class="rec-price">{{item.minScore}}</text><text class="sym">积分</text>
+          </block>
+          <text wx:else class="rec-free">免费</text>
+          <text class="rec-ori" wx:if="{{item.originalPrice > 0 && item.originalPrice > item.minPrice}}">¥{{item.originalPrice}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,5 +1,8 @@
 {
   "navigationBarTitleText": "购物车",
   "navigationBarBackgroundColor": "#ff5a4a",
-  "navigationBarTextStyle": "white"
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "goods-recommend": "/components/goods-recommend/index"
+  }
 }

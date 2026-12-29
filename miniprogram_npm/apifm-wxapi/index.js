@@ -1648,13 +1648,13 @@ module.exports = {
   },
   graphValidateCodeUrl: function graphValidateCodeUrl() {
     var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : Math.random();
-    var _url = COMMON_BASE_URL + '/code?key=' + key;
+    var _url = COMMON_BASE_URL + 'code?k=' + key;
     return _url;
   },
   graphValidateCodeCheck: function graphValidateCodeCheck() {
     var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : Math.random();
     var code = arguments.length > 1 ? arguments[1] : undefined;
-    return request(COMMON_BASE_URL + '/check', true, 'post', {
+    return request(COMMON_BASE_URL + 'check', true, 'post', {
       key: key,
       code: code
     });

@@ -684,6 +684,15 @@ swiper-item image {
 .vop-meta-item {
   margin-right: 30rpx;
 }
+.vop-free-shipping {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #fff;
+  background: #e64340;
+  border-radius: 8rpx;
+}
 .vop-info {
   margin-top: 20rpx;
 }

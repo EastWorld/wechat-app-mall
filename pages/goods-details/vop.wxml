@@ -39,6 +39,7 @@
       <view class="characteristic">{{goodsDetail.basicInfo.characteristic}}</view>
       <view class="vop-meta">
         <text wx:if="{{ price.priceMarket && price.priceMarket > price.priceSale }}" class="vop-meta-item">市场价：¥{{price.priceMarket}}</text>
+        <text wx:if="{{ price.priceSale && price.priceSale < 99 }}" class="vop-free-shipping">订单满99元包邮</text>
       </view>
     </view>
 
@@ -128,7 +129,6 @@
       </view>
       <view class="goods-text">
         <image wx:for="{{wxintroduction}}" wx:key="id" mode="widthFix" src="{{ item }}"></image>
-        <mp-html wx:if="{{ wxintroduction && goodsDetail.content }}" content="{{goodsDetail.content}}" />
       </view>
     </view>
     <van-cell-group wx:if="{{!curGoodsKanjia && reputation}}" custom-class="vw100" title="宝贝评价">

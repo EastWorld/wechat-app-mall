@@ -31,7 +31,7 @@ async function recall(question) {
 function buildPrompt(question, knowledge) {
   return '你是一名专业、亲切的智能客服。请严格依据下面【知识库内容】回答【用户问题】，' +
         '用简洁自然的口语组织答复；知识库内容里没有答案时，请如实告知暂时无法回答，不要编造。' +
-        '请把完整的答复写在 content 字段中，title 字段写一句话概括即可。\n' +
+        '请直接输出完整的答复内容。\n' +
         '【知识库内容】\n' + knowledge.join('\n') + '\n【用户问题】\n' + question
 }
 
@@ -51,11 +51,15 @@ async function polish(prompt, isCancelled) {
     if (res.code == 700) {
       continue
     }
-    const first = res.code == 0 && res.data && res.data.result && res.data.result[0]
-    if (first && first.content) {
-      return first.content.trim()
+    if (res.code != 0) {
+      throw new Error(res.msg)
     }
-    throw new Error(res.msg)
+    // data 是 JSON 字符串，其中 result 是最终回答的字符串数组
+    const answer = (JSON.parse(res.data).result || []).join('\n').trim()
+    if (!answer) {
+      throw new Error('AI 回复内容为空')
+    }
+    return answer
   }
   throw new Error('AI 回复超时')
 }

@@ -209,6 +209,41 @@ page {
   opacity: 0.7;
 }
 
+/* 可滑动模式：两行、按列排布；第 6 列只露出一半，提示可以左滑 */
+.jd-category-container.is-scrollable {
+  padding: 32rpx 0 20rpx;
+  overflow: hidden;
+}
+
+.is-scrollable .jd-category-grid {
+  display: inline-grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 125rpx;
+  padding: 0 12rpx;
+  vertical-align: top;
+}
+
+.is-scrollable .jd-category-item {
+  width: 125rpx;
+}
+
+.jd-category-indicator {
+  width: 64rpx;
+  height: 8rpx;
+  margin: 22rpx auto 0;
+  border-radius: 8rpx;
+  background: #E5E7EB;
+}
+
+/* 滑块宽度为轨道的一半，translateX 0% ~ 100% 即从最左到最右 */
+.jd-category-indicator-thumb {
+  width: 50%;
+  height: 100%;
+  border-radius: 8rpx;
+  background: #E4393C;
+}
+
 .jd-category-icon-wrap {
   width: 96rpx;
   height: 96rpx;

@@ -1341,6 +1341,11 @@ Page({
     })
   },
   
+  closeUsedCoupon() {
+    this.setData({
+      usedCouponShow: false
+    })
+  },
   // 确认兑换优惠券
   async confirmExchangeCoupon() {
     if (!this.data.exchangeNumber) {
@@ -1370,7 +1375,15 @@ Page({
     
     wx.hideLoading()
     
-    if (res.code != 0) {
+    if (res.code == 40002) {
+      // 口令已兑换过，展示优惠券使用情况
+      this.setData({
+        exchangeCouponShow: false,
+        usedCouponShow: true,
+        usedCoupon: res.data,
+        usedCouponMsg: res.msg
+      })
+    } else if (res.code != 0) {
       wx.showToast({
         title: res.msg,
         icon: 'none'

@@ -1,3 +1,6 @@
 {
-    "navigationBarTitleText":  "确认订单"
+    "navigationBarTitleText":  "确认订单",
+    "usingComponents": {
+        "coupon-used-pop": "/components/coupon-used-pop/index"
+    }
 }

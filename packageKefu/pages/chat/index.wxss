@@ -194,7 +194,7 @@ page {
 
 .tools {
   display: flex;
-  margin-bottom: 16rpx;
+  flex-wrap: wrap;
 }
 
 .tools .tool {
@@ -202,7 +202,7 @@ page {
   align-items: center;
   width: auto;
   min-height: 0;
-  margin: 0 16rpx 0 0;
+  margin: 0 16rpx 16rpx 0;
   padding: 12rpx 24rpx;
   font-size: 24rpx;
   font-weight: normal;
@@ -254,4 +254,25 @@ page {
 .send.active {
   color: #f6e2b8;
   background: linear-gradient(135deg, #2b3458 0%, #141a2e 100%);
+}
+/* 客服二维码弹窗 */
+.qrcode-box {
+  width: 600rpx;
+  padding: 40rpx;
+  box-sizing: border-box;
+  text-align: center;
+}
+.qrcode-title {
+  margin-bottom: 32rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #141a2e;
+}
+.qrcode-img {
+  width: 100%;
+}
+.qrcode-tip {
+  margin-top: 24rpx;
+  font-size: 26rpx;
+  color: #8a8fa0;
 }

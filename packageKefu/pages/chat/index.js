@@ -11,6 +11,9 @@ Page({
     scrollTarget: '',
     card: null, // 来源商品卡片
     customerServiceType: '',
+    kfTel: '',
+    kfQrcode: '',
+    showQrcode: false,
     quickQuestions: ['如何申请退款？', '多久可以发货？', '怎么查询物流？', '优惠券怎么使用？']
   },
   onLoad(options) {
@@ -23,7 +26,9 @@ Page({
     this.setData({
       card,
       mallName: wx.getStorageSync('mallName') || '',
-      customerServiceType: CONFIG.customerServiceType
+      customerServiceType: CONFIG.customerServiceType,
+      kfTel: wx.getStorageSync('kf_tel') || '',
+      kfQrcode: wx.getStorageSync('kf_qrcode') || ''
     })
   },
   onHide() {
@@ -101,6 +106,24 @@ Page({
   },
   copyMessage(e) {
     wx.setClipboardData({ data: e.currentTarget.dataset.text })
+  },
+  // 电话客服
+  callService() {
+    wx.makePhoneCall({
+      phoneNumber: String(this.data.kfTel),
+      fail(err) {
+        // 用户取消拨打也会进入这里
+        console.log(err)
+      }
+    })
+  },
+  // 客服二维码
+  openQrcode() {
+    wx.hideKeyboard()
+    this.setData({ showQrcode: true })
+  },
+  closeQrcode() {
+    this.setData({ showQrcode: false })
   },
   // 企业微信人工客服
   humanService() {

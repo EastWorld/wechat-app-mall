@@ -1,5 +1,61 @@
-.content {
+page {
+  background: #f5f5f5;
+}
+
+.hero {
+  height: 160rpx;
+  border-radius: 0 0 40rpx 40rpx;
+  background: linear-gradient(180deg, #fa2c19 0%, #ff6034 100%);
+}
+
+.wrap {
+  position: relative;
+  margin-top: -136rpx;
+  padding: 0 24rpx calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.card {
+  margin-bottom: 20rpx;
   padding: 32rpx;
-  color: #333;
-  line-height: 64rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 52rpx;
+  color: #1a1a1a;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+.card-head::before {
+  content: '';
+  width: 8rpx;
+  height: 30rpx;
+  margin-right: 16rpx;
+  border-radius: 8rpx;
+  background: #fa2c19;
+}
+
+.content {
+  font-size: 28rpx;
+  line-height: 48rpx;
+  color: #444;
+  word-break: break-word;
 }

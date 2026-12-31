@@ -1,7 +1,10 @@
 const WXAPI = require('apifm-wxapi')
 Page({
   data: {
-
+    loadFail: false,
+    contentStyle: {
+      p: 'margin: 0 0 24rpx;',
+    },
   },
   onLoad: function (options) {
     // options.id = 34094
@@ -14,11 +17,17 @@ Page({
   async fetchDetail() {
     const res = await WXAPI.cmsArticleDetailV3({ id: this.data.id })
     if (res.code == 0) {
+      const info = res.data.info
       this.setData({
-        cmsArticleDetail: res.data.info
+        cmsArticleDetail: info,
+        date: (info.dateUpdate || info.dateAdd || '').split(' ')[0]
       })
       wx.setNavigationBarTitle({
-        title: res.data.info.title,
+        title: info.title,
+      })
+    } else {
+      this.setData({
+        loadFail: true
       })
     }
   },

@@ -49,20 +49,34 @@ module.exports = {
     </swiper>
   </view>
 </view>
-<view class="jd-category-container">
-  <view class="jd-category-grid">
-    <view class="jd-category-item" wx:for="{{categories}}" wx:key="id" bindtap="tabClick" data-id="{{item.id}}">
-      <view class="jd-category-icon-wrap">
-        <image mode="aspectFill" src="{{item.icon}}"></image>
+<!-- 金刚区：超过 10 个类目时固定两行、左右滑动 -->
+<wxs module="categoryNav">
+module.exports = {
+  scrollable : function(categories, cmsCategories) {
+    var total = (categories ? categories.length : 0) + (cmsCategories ? cmsCategories.length : 0)
+    return total > 10
+  }
+}
+</wxs>
+<view class="jd-category-container {{categoryNav.scrollable(categories, cmsCategories) ? 'is-scrollable' : ''}}">
+  <scroll-view scroll-x="{{categoryNav.scrollable(categories, cmsCategories)}}" enhanced show-scrollbar="{{false}}" bindscroll="onCategoryScroll">
+    <view class="jd-category-grid">
+      <view class="jd-category-item" wx:for="{{categories}}" wx:key="id" bindtap="tabClick" data-id="{{item.id}}">
+        <view class="jd-category-icon-wrap">
+          <image mode="aspectFill" src="{{item.icon}}"></image>
+        </view>
+        <text class="jd-category-name">{{item.name}}</text>
       </view>
-      <text class="jd-category-name">{{item.name}}</text>
-    </view>
-    <view class="jd-category-item" wx:for="{{cmsCategories}}" wx:key="id" bindtap="tabClickCms" data-idx="{{ index }}">
-      <view class="jd-category-icon-wrap">
-        <image mode="aspectFill" src="{{item.icon}}"></image>
+      <view class="jd-category-item" wx:for="{{cmsCategories}}" wx:key="id" bindtap="tabClickCms" data-idx="{{ index }}">
+        <view class="jd-category-icon-wrap">
+          <image mode="aspectFill" src="{{item.icon}}"></image>
+        </view>
+        <text class="jd-category-name">{{item.name}}</text>
       </view>
-      <text class="jd-category-name">{{item.name}}</text>
     </view>
+  </scroll-view>
+  <view class="jd-category-indicator" wx:if="{{categoryNav.scrollable(categories, cmsCategories)}}">
+    <view class="jd-category-indicator-thumb" style="transform: translateX({{categoryScrollProgress}}%);"></view>
   </view>
 </view>
 <!-- 公告区块 -->

@@ -50,6 +50,18 @@
         <van-icon name="service-o" size="16px" color="#141a2e" />
         <text>人工客服</text>
       </button>
+      <view wx:if="{{kfTel}}" class="tool" bindtap="callService">
+        <van-icon name="phone-o" size="16px" color="#141a2e" />
+        <text>电话客服</text>
+      </view>
+      <view wx:if="{{kfQrcode}}" class="tool" bindtap="openQrcode">
+        <van-icon name="qr" size="16px" color="#141a2e" />
+        <text>客服二维码</text>
+      </view>
+      <navigator class="tool" url="/pages/help/index" hover-class="tool-hover">
+        <van-icon name="question-o" size="16px" color="#141a2e" />
+        <text>帮助中心</text>
+      </navigator>
       <navigator class="tool" url="/pages/my/feedback" hover-class="tool-hover">
         <van-icon name="edit" size="16px" color="#141a2e" />
         <text>给我们留言</text>
@@ -62,4 +74,11 @@
       <view class="send {{inputValue && !sending ? 'active' : ''}}" bindtap="onSend">发送</view>
     </view>
   </view>
+  <van-popup show="{{showQrcode}}" round closeable bind:close="closeQrcode">
+    <view class="qrcode-box">
+      <view class="qrcode-title">客服二维码</view>
+      <image class="qrcode-img" src="{{kfQrcode}}" mode="widthFix" show-menu-by-longpress></image>
+      <view class="qrcode-tip">长按图片加客服咨询</view>
+    </view>
+  </van-popup>
 </view>

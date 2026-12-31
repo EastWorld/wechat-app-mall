@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "帮助中心"
+  "navigationBarTitleText": "帮助中心",
+  "navigationBarBackgroundColor": "#fa2c19",
+  "navigationBarTextStyle": "white",
+  "disableScroll": true
 }

@@ -1,0 +1,37 @@
+<!-- couponStatus：0 正常 1 失效 2 过期已结束 3 已使用 -->
+<van-popup show="{{ show }}" round z-index="1000" custom-style="background: transparent; overflow: visible;" bind:close="close">
+  <view class="pop status-{{ coupon.couponStatus }}" wx:if="{{ coupon }}">
+    <view class="header">
+      <view class="header-title">该口令已兑换过</view>
+      <view class="header-sub">以下是这张优惠券的使用情况</view>
+    </view>
+
+    <view class="ticket">
+      <view class="money">
+        <text class="currency">¥</text>
+        <text class="amount">{{ coupon.couponMoney }}</text>
+      </view>
+      <view class="name">{{ coupon.couponName }}</view>
+      <view class="stamp">{{ coupon.couponStatusStr }}</view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="detail">
+      <view class="row">
+        <text class="label">当前状态</text>
+        <text class="status-tag">{{ coupon.couponStatusStr }}</text>
+      </view>
+      <view class="row">
+        <text class="label">到账时间</text>
+        <text class="value">{{ coupon.couponDateAdd }}</text>
+      </view>
+      <view class="row" wx:if="{{ coupon.orderNumber }}">
+        <text class="label">使用订单号</text>
+        <text class="value" user-select>{{ coupon.orderNumber }}</text>
+      </view>
+      <view class="tips" wx:if="{{ msg }}">{{ msg }}</view>
+      <view class="btn" hover-class="btn-hover" bindtap="close">我知道了</view>
+    </view>
+  </view>
+</van-popup>

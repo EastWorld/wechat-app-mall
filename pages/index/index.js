@@ -14,6 +14,7 @@ Page({
     loadingHidden: false, // loading
     selectCurrent: 0,
     categories: [],
+    categoryScrollProgress: 0, // 金刚区滑动进度 0~100
     goods: [],
     loadingMoreHidden: true,
     coupons: [],
@@ -21,6 +22,20 @@ Page({
     pageSize: 20,
     indexCategories: [], // 分类专区（type == 'index' 的商品分类）
     showBackTop: false,  // 是否显示返回顶部按钮
+  },
+  onCategoryScroll(e) {
+    // 金刚区滑动时更新指示条位置
+    const { scrollLeft, scrollWidth } = e.detail
+    // scroll-view 宽度为 702rpx（750rpx 减去左右外边距 48rpx）
+    const viewWidth = wx.getSystemInfoSync().windowWidth * 702 / 750
+    const maxScrollLeft = scrollWidth - viewWidth
+    if (maxScrollLeft <= 0) {
+      return
+    }
+    const progress = Math.round(Math.min(Math.max(scrollLeft / maxScrollLeft, 0), 1) * 100)
+    if (progress !== this.data.categoryScrollProgress) {
+      this.setData({ categoryScrollProgress: progress })
+    }
   },
   tabClick(e) {
     // 商品分类点击

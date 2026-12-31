@@ -477,3 +477,9 @@
     </view>
   </view>
 </van-popup>
+<coupon-used-pop
+  show="{{ usedCouponShow }}"
+  coupon="{{ usedCoupon }}"
+  msg="{{ usedCouponMsg }}"
+  bind:close="closeUsedCoupon"
+/>

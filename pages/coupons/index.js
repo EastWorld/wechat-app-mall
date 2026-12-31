@@ -341,7 +341,14 @@ Page({
     this.setData({
       exchangeCouponsLoading: false
     })
-    if (res.code != 0) {
+    if (res.code == 40002) {
+      // 口令已兑换过，展示优惠券使用情况
+      this.setData({
+        usedCouponShow: true,
+        usedCoupon: res.data,
+        usedCouponMsg: res.msg
+      })
+    } else if (res.code != 0) {
       wx.showToast({
         title: res.msg,
         icon: 'none'
@@ -351,6 +358,11 @@ Page({
         title: '兑换成功'
       })
     }
+  },
+  closeUsedCoupon() {
+    this.setData({
+      usedCouponShow: false
+    })
   },
   paymentOk(e) {
     console.log(e.detail); // 这里是组件里data的数据

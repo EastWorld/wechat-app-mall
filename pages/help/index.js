@@ -1,7 +1,9 @@
 const WXAPI = require('apifm-wxapi')
 Page({
   data: {
-
+    activeIndex: 0,
+    scrolltop: 0,
+    loading: true,
   },
   onLoad: function (options) {
     this.category()
@@ -20,30 +22,47 @@ Page({
       })
       if (category && category.length > 0) {
         this.articles(category[0].id)
+        return
       }
     }
+    this.setData({
+      loading: false
+    })
   },
   async articles(categoryId) {
+    this.categoryId = categoryId
     wx.showLoading({
       title: '',
     })
     const res = await WXAPI.cmsArticlesV3({
       categoryId
     })
+    // 快速切换分类时，丢弃过期的返回结果
+    if (this.categoryId !== categoryId) return
     wx.hideLoading()
     if (res.code == 0) {
       this.setData({
-        cmsArticles: res.data.result
+        cmsArticles: res.data.result,
+        loading: false
       })
     } else {
       this.setData({
-        cmsArticles: null
+        cmsArticles: null,
+        loading: false
       })
     }
   },
   categoryChange(e) {
-    const index = e.detail
+    const index = e.currentTarget.dataset.index
+    if (index === this.data.activeIndex) return
     const category = this.data.category[index]
+    this.setData({
+      activeIndex: index,
+      cmsArticles: [],
+      loading: true,
+      // 在 0 和 0.1 之间切换，确保 scroll-view 回到顶部
+      scrolltop: this.data.scrolltop ? 0 : 0.1
+    })
     this.articles(category.id)
   },
   onShareAppMessage: function() {

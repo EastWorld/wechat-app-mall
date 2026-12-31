@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "优惠券",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "coupon-used-pop": "/components/coupon-used-pop/index"
+  }
 }

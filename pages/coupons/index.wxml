@@ -142,3 +142,9 @@
   bind:cancel="paymentCancel"
   bind:ok="paymentOk"
 />
+<coupon-used-pop
+  show="{{ usedCouponShow }}"
+  coupon="{{ usedCoupon }}"
+  msg="{{ usedCouponMsg }}"
+  bind:close="closeUsedCoupon"
+/>

@@ -1,3 +1,22 @@
-<view class="content">
-  <mp-html content="{{cmsArticleDetail.content}}" />
+<view class="hero"></view>
+
+<view class="wrap">
+  <block wx:if="{{cmsArticleDetail}}">
+    <view class="card">
+      <view class="title">{{cmsArticleDetail.title}}</view>
+      <view class="meta">
+        <text wx:if="{{date}}">更新于 {{date}}</text>
+        <text wx:if="{{cmsArticleDetail.views}}">{{cmsArticleDetail.views}} 次浏览</text>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">详情内容</view>
+      <view class="content">
+        <mp-html content="{{cmsArticleDetail.content}}" tag-style="{{contentStyle}}" selectable="{{true}}" />
+      </view>
+    </view>
+  </block>
+  <view class="card" wx:elif="{{loadFail}}">
+    <van-empty description="内容不存在或已下架" />
+  </view>
 </view>

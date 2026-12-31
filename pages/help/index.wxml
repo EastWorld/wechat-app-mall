@@ -1,9 +1,39 @@
-<scroll-view class="category" scroll-y="true" scroll-with-animation="true">
-  <van-sidebar bind:change="categoryChange">
-    <van-sidebar-item wx:for="{{category}}" wx:key="id" title="{{item.name}}" />
-  </van-sidebar>
-</scroll-view>
-<scroll-view class="articles" scroll-y="true" scroll-top="{{scrolltop}}">
-  <van-empty wx:if="{{!cmsArticles}}" description="暂无记录" />
-  <van-cell wx:for="{{cmsArticles}}" wx:key="id" title="{{item.title}}" is-link url="/pages/help/detail?id={{item.id}}" />
-</scroll-view>
+<view class="hero">
+  <view class="hero-title">Hi，有什么可以帮您？</view>
+  <view class="hero-sub">常见问题 · 购物指南 · 售后服务</view>
+  <view class="hero-mark">?</view>
+</view>
+
+<view class="panel">
+  <scroll-view class="category" scroll-y="true" scroll-with-animation="true">
+    <view
+      wx:for="{{category}}"
+      wx:key="id"
+      class="category-item {{index === activeIndex ? 'active' : ''}}"
+      data-index="{{index}}"
+      bindtap="categoryChange"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <scroll-view class="articles" scroll-y="true" scroll-top="{{scrolltop}}">
+    <view class="articles-inner">
+      <view class="section-title" wx:if="{{category[activeIndex]}}">{{category[activeIndex].name}}</view>
+      <van-empty wx:if="{{!loading && !cmsArticles.length}}" description="暂无记录" />
+      <navigator
+        wx:for="{{cmsArticles}}"
+        wx:key="id"
+        class="article"
+        hover-class="article-hover"
+        url="/pages/help/detail?id={{item.id}}"
+      >
+        <view class="q-badge">Q</view>
+        <view class="article-body">
+          <view class="article-title">{{item.title}}</view>
+          <!-- 摘要与标题相同或过短时不展示 -->
+          <view class="article-desc" wx:if="{{item.descript.length > 4 && item.descript !== item.title}}">{{item.descript}}</view>
+        </view>
+        <van-icon name="arrow" size="24rpx" color="#c8c8c8" />
+      </navigator>
+    </view>
+  </scroll-view>
+</view>

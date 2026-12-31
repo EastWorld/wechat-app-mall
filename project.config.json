@@ -64,5 +64,6 @@
     "ignore": [],
     "include": []
   },
-  "appid": "wxa46b09d413fbcaff"
+  "appid": "wxa46b09d413fbcaff",
+  "isGameTourist": false
 }

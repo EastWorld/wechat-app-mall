@@ -1,0 +1,162 @@
+/* 主题色按状态切换，默认为灰色（失效） */
+.pop {
+  --theme: #8c8f99;
+  --theme-light: #b4b7c0;
+  --theme-bg: #f2f3f5;
+  width: 620rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  background: #fff;
+}
+/* 正常 */
+.pop.status-0 {
+  --theme: #e4393c;
+  --theme-light: #ff7a5c;
+  --theme-bg: #fff1f0;
+}
+/* 过期已结束 */
+.pop.status-2 {
+  --theme: #d9822b;
+  --theme-light: #f0ad5a;
+  --theme-bg: #fff6ea;
+}
+/* 已使用 */
+.pop.status-3 {
+  --theme: #2f9e6e;
+  --theme-light: #5cc49a;
+  --theme-bg: #ecf8f3;
+}
+
+.header {
+  padding: 44rpx 40rpx 100rpx;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--theme) 0%, var(--theme-light) 100%);
+}
+.header-title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+.header-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  opacity: 0.85;
+}
+
+.ticket {
+  position: relative;
+  margin: -64rpx 40rpx 0;
+  padding: 32rpx 24rpx;
+  text-align: center;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+.money {
+  color: var(--theme);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.currency {
+  font-size: 36rpx;
+  margin-right: 4rpx;
+}
+.amount {
+  font-size: 88rpx;
+}
+.name {
+  margin-top: 12rpx;
+  font-size: 30rpx;
+  color: #333;
+}
+.stamp {
+  position: absolute;
+  top: 20rpx;
+  right: 16rpx;
+  padding: 4rpx 16rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--theme);
+  border: 3rpx solid var(--theme);
+  border-radius: 8rpx;
+  opacity: 0.6;
+  transform: rotate(15deg);
+}
+
+/* 票券虚线及两侧缺口 */
+.divider {
+  position: relative;
+  height: 32rpx;
+  margin: 24rpx 0 8rpx;
+}
+.divider::after {
+  content: '';
+  position: absolute;
+  left: 40rpx;
+  right: 40rpx;
+  top: 15rpx;
+  border-top: 2rpx dashed #e5e5e5;
+}
+.divider::before {
+  content: '';
+  position: absolute;
+  left: -16rpx;
+  top: 0;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: var(--theme-bg);
+  box-shadow: 620rpx 0 0 var(--theme-bg);
+}
+
+.detail {
+  padding: 0 40rpx 40rpx;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+}
+.label {
+  flex-shrink: 0;
+  margin-right: 24rpx;
+  color: #999;
+}
+.value {
+  color: #333;
+  text-align: right;
+  word-break: break-all;
+}
+.status-tag {
+  padding: 4rpx 20rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--theme);
+  background: var(--theme-bg);
+  border-radius: 24rpx;
+}
+.tips {
+  margin-top: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #777;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+}
+.btn {
+  margin-top: 32rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, var(--theme) 0%, var(--theme-light) 100%);
+  border-radius: 44rpx;
+}
+.btn-hover {
+  opacity: 0.85;
+}
